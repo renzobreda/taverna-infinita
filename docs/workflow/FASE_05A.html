@@ -1,0 +1,74 @@
+<title>Taverna Infinita Antes e Depois</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Comparação visual antes e depois entre a Taverna Infinita Online original e o protótipo refinado 05A da versão 2.0, com combate, ficha, grimório, inventário, mesa do mestre e mobile.">
+<style>
+/* Layout: coluna de leitura larga; cada comparação é um par antes/depois que empilha no celular. */
+:root{--bg:#12100e;--panel:#1b1814;--line:#38302a;--fg:#ece4d6;--mut:#a89c88;--gold:#dba24a;--ok:#93c47d;--bad:#e48a76;color-scheme:dark;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f5eee1;--panel:#fffaf0;--line:#d8c9ab;--fg:#2a2118;--mut:#6a5b46;--gold:#86550f;--ok:#3f6b2a;--bad:#a3402f;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f5eee1;--panel:#fffaf0;--line:#d8c9ab;--fg:#2a2118;--mut:#6a5b46;--gold:#86550f;--ok:#3f6b2a;--bad:#a3402f;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans);padding-block:24px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1240px;margin:0 auto}
+h1{font:600 2.2rem/1.1 var(--serif);color:var(--gold);margin:0 0 6px;text-wrap:balance}
+h2{font:600 1.5rem/1.2 var(--serif);color:var(--gold);margin:44px 0 6px;padding-top:14px;border-top:1px solid var(--line);text-wrap:balance}
+p,li{max-width:72ch}.mut{color:var(--mut)}a{color:var(--gold)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.pair>figure{margin:0;min-width:0}
+.pair img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#000}
+figcaption{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px;color:var(--mut)}
+.pair figure.d figcaption{color:var(--gold)}
+.mob{grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px}
+.mob figure{max-width:100%}
+.why{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+.why li{margin:3px 0}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:1px 8px;border:1px solid var(--line);border-radius:99px;color:var(--mut)}
+@media (max-width:760px){.pair{grid-template-columns:1fr}.mob{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+<main>
+<h1>Taverna Infinita 2.0 — 05A: antes e depois</h1>
+<p class="mut">Esquerda/acima: Taverna Infinita Online original (código publicado, rodando em modo demonstração, só com a configuração de backend removida). Direita/abaixo: protótipo refinado da v2. Capturas reais de tela feitas em Chromium; no celular é emulação.</p>
+<div class="why"><b>O que mudou na linguagem visual</b><ul>
+<li><b>Estrutura:</b> de listas de cartões idênticos para composições por tarefa: faixa de turnos com retratos no combate, ficha com medidores em arco, livro de dois lados no grimório, equipamento e carga no inventário, cena com ilustração na mesa do mestre.</li>
+<li><b>Identidade:</b> serifa Fraunces com personalidade, IM Fell English só para narrativa, números tabulares, retratos e ícones autorais em SVG, iluminação de lanterna e um acento próprio por tela (brasa no combate, azul-arcano no grimório, latão no inventário).</li>
+<li><b>Aproveitamento do espaço:</b> o combate em tela ultralarga passa a usar 3 painéis mais histórico, em vez de uma coluna estreita e vazio.</li>
+<li><b>Estados:</b> turno ativo com brilho, condições como selos nos retratos, PV baixo com vinheta, dano e cura com flash e número flutuante, rolagem com dados de pontos e selo de resultado.</li></ul></div>
+<p class="mut">Limite: os retratos e ícones são estudos autorais meus, não arte final. Não há ilustrações de produção. Valores e regras são fictícios ou marcados “a validar”.</p>
+
+<h2>Combate · desktop 1440</h2>
+<p class="mut">Antes: ordem de ação em cartões de texto e área vazia para um mapa opcional. Depois: faixa de turnos com retratos, roster, palco do personagem com medidores e bandeja de dados.</p>
+<div class="pair"><figure><figcaption>Antes</figcaption><a href="img05a/combate_d_antes.webp"><img src="img05a/combate_d_antes.webp" alt="Combate da versão original em desktop" loading="lazy"></a></figure><figure class="d"><figcaption>Depois</figcaption><a href="img05a/combate_d_depois.webp"><img src="img05a/combate_d_depois.webp" alt="Combate refinado em desktop" loading="lazy"></a></figure></div>
+
+<h2>Combate · ultralarga 2200</h2>
+<div class="pair"><figure><figcaption>Antes</figcaption><a href="img05a/combate_u_antes.webp"><img src="img05a/combate_u_antes.webp" alt="Combate original em tela ultralarga" loading="lazy"></a></figure><figure class="d"><figcaption>Depois</figcaption><a href="img05a/combate_u_depois.webp"><img src="img05a/combate_u_depois.webp" alt="Combate refinado em tela ultralarga" loading="lazy"></a></figure></div>
+
+<h2>Ficha / aventureiros</h2>
+<p class="mut">Antes: quatro cartões iguais com números pequenos. Depois: ficha de um personagem com retrato, atributos em placas, vitalidade em arcos, defesas e perícias com medidor de chance.</p>
+<div class="pair"><figure><figcaption>Antes</figcaption><a href="img05a/ficha_d_antes.webp"><img src="img05a/ficha_d_antes.webp" alt="Aventureiros original" loading="lazy"></a></figure><figure class="d"><figcaption>Depois</figcaption><a href="img05a/ficha_d_depois.webp"><img src="img05a/ficha_d_depois.webp" alt="Ficha refinada" loading="lazy"></a></figure></div>
+<div class="pair"><figure><figcaption>Antes · 2200</figcaption><a href="img05a/ficha_u_antes.webp"><img src="img05a/ficha_u_antes.webp" alt="Aventureiros original em ultralarga" loading="lazy"></a></figure><figure class="d"><figcaption>Depois · 2200</figcaption><a href="img05a/ficha_u_depois.webp"><img src="img05a/ficha_u_depois.webp" alt="Ficha refinada em ultralarga" loading="lazy"></a></figure></div>
+
+<h2>Grimório</h2>
+<p class="mut">Antes: tabela por personagem. Depois: livro com índice e página da magia, gemas de custo, texto narrativo com capitular e botão de lançar com pré-visualização do PF.</p>
+<div class="pair"><figure><figcaption>Antes</figcaption><a href="img05a/grim_d_antes.webp"><img src="img05a/grim_d_antes.webp" alt="Grimório original" loading="lazy"></a></figure><figure class="d"><figcaption>Depois</figcaption><a href="img05a/grim_d_depois.webp"><img src="img05a/grim_d_depois.webp" alt="Grimório refinado" loading="lazy"></a></figure></div>
+
+<h2>Inventário / Arsenal</h2>
+<div class="pair"><figure><figcaption>Antes (Arsenal e Forja)</figcaption><a href="img05a/inv_d_antes.webp"><img src="img05a/inv_d_antes.webp" alt="Arsenal original" loading="lazy"></a></figure><figure class="d"><figcaption>Depois (Inventário)</figcaption><a href="img05a/inv_d_depois.webp"><img src="img05a/inv_d_depois.webp" alt="Inventário refinado" loading="lazy"></a></figure></div>
+<p class="mut">Observação: a comparação é de linguagem visual. O Arsenal e Forja original tem funções (catálogo, criação) que o protótipo ainda não cobre; a v2 final preserva todas.</p>
+
+<h2>Mesa do Mestre</h2>
+<div class="pair"><figure><figcaption>Antes</figcaption><a href="img05a/mesa_d_antes.webp"><img src="img05a/mesa_d_antes.webp" alt="Mesa do Mestre original" loading="lazy"></a></figure><figure class="d"><figcaption>Depois</figcaption><a href="img05a/mesa_d_depois.webp"><img src="img05a/mesa_d_depois.webp" alt="Mesa do Mestre refinada" loading="lazy"></a></figure></div>
+
+<h2>Salão / Campanhas</h2>
+<div class="pair"><figure><figcaption>Antes (Salão)</figcaption><a href="img05a/entrada_d_antes.webp"><img src="img05a/entrada_d_antes.webp" alt="Salão original" loading="lazy"></a></figure><figure class="d"><figcaption>Depois (Campanhas)</figcaption><a href="img05a/entrada_d_depois.webp"><img src="img05a/entrada_d_depois.webp" alt="Campanhas refinadas" loading="lazy"></a></figure></div>
+
+<h2>Celular (emulação iPhone 13)</h2>
+<div class="pair mob"><figure><figcaption>Combate · antes</figcaption><a href="img05a/combate_m_antes.webp"><img src="img05a/combate_m_antes.webp" alt="Combate mobile original" loading="lazy"></a></figure><figure class="d"><figcaption>Combate · depois</figcaption><a href="img05a/combate_m_depois.webp"><img src="img05a/combate_m_depois.webp" alt="Combate mobile refinado" loading="lazy"></a></figure><figure><figcaption>Grimório · antes</figcaption><a href="img05a/grim_m_antes.webp"><img src="img05a/grim_m_antes.webp" alt="Grimório mobile original" loading="lazy"></a></figure><figure class="d"><figcaption>Grimório · depois</figcaption><a href="img05a/grim_m_depois.webp"><img src="img05a/grim_m_depois.webp" alt="Grimório mobile refinado" loading="lazy"></a></figure></div>
+<div class="pair mob"><figure><figcaption>Aventureiros · antes</figcaption><a href="img05a/ficha_m_antes.webp"><img src="img05a/ficha_m_antes.webp" alt="Aventureiros mobile original" loading="lazy"></a></figure><figure class="d"><figcaption>Ficha · depois</figcaption><a href="img05a/ficha_m_depois.webp"><img src="img05a/ficha_m_depois.webp" alt="Ficha mobile refinada" loading="lazy"></a></figure></div>
+
+<h2>Verificado e pendente</h2>
+<ul>
+<li><span class="tag">Verificado</span> O protótipo roda sem erros de console e sem rolagem horizontal em 1440, 2200 e iPhone 13 emulado, nas cinco telas, com rolagem de dados, dano e cura exercitados.</li>
+<li><span class="tag">Pendente</span> Contraste medido nas novas paletas, leitor de tela, dispositivo físico, Lighthouse. Regras GURPS (críticos, carga, condições) seguem “a validar”.</li>
+<li><span class="tag">Fora do escopo desta etapa</span> Diário, Biblioteca, Atlas, Mundo e demais áreas: a v2 final preserva todas; entram na etapa 05B.</li>
+<li>Os retratos, ícones e a ilustração do salão (reaproveitada do produto original) são estudos; arte final é decisão sua.</li></ul>
+<p class="mut">Nenhum projeto original foi alterado. Aguardando sua aprovação visual antes da etapa 05B.</p>
+</main>

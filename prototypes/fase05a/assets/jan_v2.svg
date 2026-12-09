@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img" aria-label="Jan, o Mestre da Taverna: estalajadeiro maduro de cabelos e barba grisalhos, avental de couro, à luz quente de uma lamparina">
+  <defs>
+    <radialGradient id="bg" cx=".78" cy=".35" r=".9"><stop offset="0" stop-color="#7a4a22"/><stop offset=".35" stop-color="#3a2414"/><stop offset="1" stop-color="#0f0b08"/></radialGradient>
+    <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".9"/><stop offset=".4" stop-color="#ffb35a" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="skin" x1=".95" y1=".2" x2=".05" y2=".9"><stop offset="0" stop-color="#f0c493"/><stop offset=".45" stop-color="#c88b5f"/><stop offset=".8" stop-color="#7d4e33"/><stop offset="1" stop-color="#4a2c1d"/></linearGradient>
+    <linearGradient id="skinN" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d89c6c"/><stop offset="1" stop-color="#6e432b"/></linearGradient>
+    <linearGradient id="hair" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e3d6"/><stop offset=".5" stop-color="#a69e90"/><stop offset="1" stop-color="#4e483f"/></linearGradient>
+    <linearGradient id="beard" x1=".9" y1="0" x2=".1" y2="1"><stop offset="0" stop-color="#f1ece2"/><stop offset=".55" stop-color="#b3ab9d"/><stop offset="1" stop-color="#5d574d"/></linearGradient>
+    <linearGradient id="linen" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2d2ad"/><stop offset=".5" stop-color="#9c8762"/><stop offset="1" stop-color="#3e3324"/></linearGradient>
+    <linearGradient id="leather" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6438"/><stop offset=".5" stop-color="#5e3a20"/><stop offset="1" stop-color="#22140b"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.1"/></filter>
+    <filter id="bokeh"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .12  0 0 0 0 .08  0 0 0 0 .04  0 0 0 .2 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <rect width="300" height="400" fill="url(#bg)"/>
+  <!-- fundo desfocado: estante e velas -->
+  <g filter="url(#bokeh)" opacity=".75"><rect x="10" y="60" width="70" height="150" fill="#2a1a0f"/><rect x="18" y="80" width="10" height="30" fill="#6b3a2a"/><rect x="32" y="74" width="9" height="36" fill="#3f5a3a"/><rect x="48" y="84" width="12" height="26" fill="#7a5a2a"/><circle cx="40" cy="230" r="10" fill="#ffcf80"/><circle cx="96" cy="40" r="7" fill="#ffcf80"/><circle cx="20" cy="320" r="6" fill="#ffcf80" opacity=".6"/></g>
+  <!-- lamparina -->
+  <g transform="translate(250 128)"><circle r="70" fill="url(#lamp)"/><path d="M0-58v14" stroke="#5c4428" stroke-width="3"/><path d="M-14-44h28l-5 36h-18z" fill="#ffd690"/><path d="M-14-44h28l-5 36h-18z" fill="none" stroke="#4a3520" stroke-width="3"/><path d="M-16-44h32M-12-8h24" stroke="#4a3520" stroke-width="4"/><ellipse cy="-24" rx="4" ry="8" fill="#fff6d8"/></g>
+  <!-- corpo: camisa de linho e avental de couro -->
+  <path d="M30 400c6-74 32-114 76-126l44-10 44 10c44 12 72 52 76 126z" fill="url(#linen)"/>
+  <path d="M106 280c14 16 30 24 44 24s30-8 44-24" fill="none" stroke="#5a4a32" stroke-width="2" opacity=".7"/>
+  <path d="M92 306l58 28 58-28 8 94H84z" fill="url(#leather)"/>
+  <path d="M98 310l-8 90M202 310l8 90" stroke="#1f120a" stroke-width="3"/>
+  <g stroke="#c9a46a" stroke-width="1.4" stroke-dasharray="4 4" fill="none" opacity=".7"><path d="M102 318l-7 80M198 318l7 80M100 352h100"/></g>
+  <circle cx="114" cy="324" r="5" fill="#b58a48" stroke="#4a3520" stroke-width="1.5"/><circle cx="186" cy="324" r="5" fill="#b58a48" stroke="#4a3520" stroke-width="1.5"/>
+  <path d="M232 400c-4-40-12-70-28-92" fill="none" stroke="#f6d39a" stroke-width="3" opacity=".35"/>
+  <!-- pescoço -->
+  <path d="M126 236h48l5 50h-58z" fill="url(#skinN)"/>
+  <path d="M126 262c14 8 34 8 48 0" fill="none" stroke="#4a2c1d" stroke-width="2" opacity=".5"/>
+  <!-- cabeça -->
+  <path d="M94 172c0-48 26-78 56-78s58 30 58 78c0 44-22 82-58 86-36-4-56-42-56-86z" fill="url(#skin)"/>
+  <!-- luz de contorno da lamparina -->
+  <path d="M206 150c4 26 2 56-10 80" fill="none" stroke="#ffd9a0" stroke-width="4" opacity=".55" filter="url(#soft)"/>
+  <!-- orelhas -->
+  <path d="M94 176c-12-4-16 8-14 18s8 18 16 16" fill="#9a6343"/><path d="M206 176c12-4 16 8 14 18s-8 18-16 16" fill="#e0aa7a"/>
+  <!-- cabelo grisalho, preso para trás -->
+  <path d="M92 168c-4-54 28-82 58-82 34 0 62 28 58 80-6-30-20-46-36-52-18 10-48 10-64 2-10 12-16 30-16 52z" fill="url(#hair)"/>
+  <g stroke="#f2eee6" stroke-width="1.3" fill="none" opacity=".55"><path d="M108 120c12-18 28-26 44-26M118 112c14-12 30-16 46-12M168 104c14 4 26 14 32 30M100 140c4-12 10-20 18-26"/></g>
+  <g stroke="#4e483f" stroke-width="1" fill="none" opacity=".5"><path d="M112 128c10-14 24-20 40-20M174 110c10 6 18 16 22 28"/></g>
+  <!-- testa: rugas -->
+  <g stroke="#7a4b31" stroke-width="1.4" fill="none" opacity=".45"><path d="M122 140c18-6 38-6 56 0M126 150c16-4 32-4 48 0"/></g>
+  <!-- sobrancelhas espessas -->
+  <path d="M116 160c10-8 22-9 32-4" stroke="#ddd6c8" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M156 156c10-5 22-4 32 4" stroke="#ddd6c8" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <!-- olhos com brilho -->
+  <path d="M120 176c7-5 17-5 23 0-6 4-17 4-23 0z" fill="#f3eadb"/><path d="M158 176c6-5 16-5 23 0-6 4-17 4-23 0z" fill="#f3eadb"/>
+  <circle cx="132" cy="176" r="3.6" fill="#3b2a1a"/><circle cx="170" cy="176" r="3.6" fill="#3b2a1a"/><circle cx="133.2" cy="174.8" r="1.1" fill="#fff"/><circle cx="171.2" cy="174.8" r="1.1" fill="#fff"/>
+  <path d="M118 175c8-7 19-7 27 0M156 175c8-7 19-7 27 0" stroke="#3a2618" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <g stroke="#8a583b" stroke-width="1.2" fill="none" opacity=".6"><path d="M114 178l-6 3M114 182l-5 5M188 178l6 3M188 182l5 5M122 186c6 3 14 3 20 0M160 186c6 3 14 3 20 0"/></g>
+  <!-- nariz -->
+  <path d="M152 178c-3 12-9 22-8 30 5 4 13 4 18 0" fill="none" stroke="#6e4128" stroke-width="3" stroke-linecap="round"/><path d="M158 184c2 8 4 14 3 20" stroke="#f6c896" stroke-width="2" opacity=".5" fill="none"/>
+  <!-- bochechas coradas -->
+  <ellipse cx="122" cy="200" rx="12" ry="7" fill="#c0603e" opacity=".22"/><ellipse cx="182" cy="200" rx="12" ry="7" fill="#e07a50" opacity=".25"/>
+  <!-- barba cheia com fios -->
+  <path d="M96 196c4 42 22 76 54 80 32-4 52-38 56-80-8 14-24 22-32 20-8 9-38 9-48 0-8 2-22-6-30-20z" fill="url(#beard)"/>
+  <g stroke="#f7f3ec" stroke-width="1.2" fill="none" opacity=".6"><path d="M118 228c4 16 12 28 22 36M182 228c-4 16-12 28-22 36M150 232v34M132 230c2 14 6 24 12 32M168 230c-2 14-6 24-12 32"/></g>
+  <g stroke="#5d574d" stroke-width="1" fill="none" opacity=".45"><path d="M108 214c6 20 16 36 28 46M192 214c-6 20-16 36-28 46M142 240c0 12 2 20 6 28"/></g>
+  <!-- bigode -->
+  <path d="M120 214c10-10 24-10 30-3 6-7 20-7 32 3-10 8-22 6-32 0-8 6-20 8-30 0z" fill="#f4efe6"/>
+  <path d="M138 226c8 5 18 5 26 0" stroke="#4f2f1d" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- caneca de estanho erguida -->
+  <g transform="translate(66 332) rotate(-6)"><rect x="-24" y="-30" width="44" height="58" rx="5" fill="#6d5a45" stroke="#2b1d12" stroke-width="2.5"/><path d="M20-18c16 0 16 30 0 30" fill="none" stroke="#2b1d12" stroke-width="6"/><path d="M-24-16h44M-24 14h44" stroke="#b58a48" stroke-width="3"/><path d="M-26-32c10-10 32-10 48 0" fill="#f1e6cc"/><path d="M-18-26v46" stroke="#d9c7a0" stroke-width="3" opacity=".35"/></g>
+  <rect width="300" height="400" filter="url(#grain)"/>
+  <rect width="300" height="400" fill="none" stroke="#0a0705" stroke-width="10" opacity=".6"/>
+</svg>
