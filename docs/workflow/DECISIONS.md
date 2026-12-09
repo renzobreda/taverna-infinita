@@ -24,3 +24,9 @@ Regras GURPS (críticos, alcance, condições) a validar; Lighthouse/Core Web Vi
 - Protótipo isolado em prototypes/fase04 (HTML/CSS/JS vanilla, sem dependências, sem backend, dados fictícios, estado em localStorage). Não toca o produto nem a produção.
 - Telas: entrada, campanhas (criar/excluir), mesa do mestre (grupo, cena, propostas), combate (turnos, dano/cura, condições, PV de adversário oculto ao jogador), ficha, grimório (lançar debita PF), inventário (mover por menu, carga), rolagem 3d6.
 - Pendente/não verificado: regras GURPS (críticos, encumbrance, condições) marcadas "a validar"; arrastar-e-soltar não implementado (alternativa por menu primeiro); teste em dispositivo físico, leitor de tela, Lighthouse; Diário/Biblioteca/Atlas/Mundo fora do protótipo; verificação no visualizador real do artifact.
+
+## Fase 04 → 05A
+- Fase 04 aprovada funcionalmente, com ressalvas de qualidade visual. Fase 05 dividida: 05A (refinamento visual, aguardando aprovação) e 05B (design system + implementação preservando TODAS as funções da Online, incluindo Diário, Biblioteca, Atlas, Mundo).
+- 05A: prototypes/fase05a (retratos e ícones SVG autorais, Fraunces + Inter + IM Fell English, acento por tela, combate com faixa de turnos, ficha com medidores, grimório em livro, inventário com carga) e docs/workflow/FASE_05A.html (antes/depois). Ilustração do salão reaproveitada do produto original.
+- Fora de escopo permanente: apps nativos, APK, PWA. Mapa tático hex segue no roadmap. Regras GURPS pendentes seguem "a validar".
+- Não verificado: contraste medido das novas paletas, leitor de tela, dispositivo físico, Lighthouse.
