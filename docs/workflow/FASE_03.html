@@ -1,0 +1,296 @@
+<title>Taverna Infinita Direção Criativa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Estudos visuais da Fase 03 da Taverna Infinita 2.0, plataforma de RPG GURPS 4e. Três pranchas comparáveis (A, C e a síntese A+C com B) com paleta, tipografia, ícones, estados, movimento, mesa do mestre, ficha mobile e grimório, mais matriz de decisão. Leitura em celular.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IM+Fell+English&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap">
+<style>
+/* Layout: relatório em coluna única; cada prancha é um bloco com escopo próprio (.bA .bC .bS) e mocks em contêineres roláveis. */
+:root{--bg:#12100e;--panel:#1b1814;--line:#38302a;--fg:#ece4d6;--mut:#a89c88;--gold:#dba24a;--ok:#93c47d;--bad:#e48a76;color-scheme:dark;--serif:'Newsreader',Georgia,serif;--sans:Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f5eee1;--panel:#fffaf0;--line:#d8c9ab;--fg:#2a2118;--mut:#6a5b46;--gold:#86550f;--ok:#3f6b2a;--bad:#a3402f;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f5eee1;--panel:#fffaf0;--line:#d8c9ab;--fg:#2a2118;--mut:#6a5b46;--gold:#86550f;--ok:#3f6b2a;--bad:#a3402f;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans);padding-block:24px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:980px;margin:0 auto}
+h1{font:600 2.3rem/1.08 var(--serif);color:var(--gold);margin:0 0 6px;text-wrap:balance}
+h2{font:600 1.6rem/1.2 var(--serif);color:var(--gold);margin:46px 0 10px;padding-top:16px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font:600 1rem/1.3 var(--sans);margin:20px 0 6px}
+p,li{max-width:70ch}a{color:var(--gold)}.mut{color:var(--mut)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+code,pre{font:12.5px/1.5 'JetBrains Mono',ui-monospace,monospace}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:14px 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:.85rem}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);background:var(--panel)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0;font-size:.85rem}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:1px 8px;border:1px solid var(--line);border-radius:99px;color:var(--mut)}
+.pill-v{color:var(--ok);border-color:var(--ok)}.pill-p{color:var(--gold);border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.grid2>*{min-width:0}
+.scroll{overflow-x:auto;padding-bottom:8px}
+/* ========== PRANCHAS ========== */
+.board{margin:26px 0;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--panel)}
+.board>header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.board h2{border:0;margin:0;padding:0}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sw div{width:104px;font-size:.72rem;line-height:1.35}.sw i{display:block;height:34px;border-radius:4px;border:1px solid #ffffff22;margin-bottom:3px}
+.spec{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0}.spec>*{min-width:0}
+.pane{border-radius:8px;padding:14px;border:1px solid var(--ln)}
+.b{--r:8px;background:var(--bg);color:var(--fg);font-family:var(--ui)}
+.bA{--bg:#17110c;--pn:#241a12;--pn2:#2e2217;--fg:#efe3cf;--mut:#b3a088;--ac:#e0ae55;--ac2:#e0ae55;--ok:#9cc27f;--bad:#e0806e;--ln:#4a3724;--r:10px;--disp:'Cormorant Garamond',Georgia,serif;--ui:Inter,system-ui,sans-serif;--num:Inter,system-ui,sans-serif;--onac:#1a1208}
+.bC{--bg:#0f1215;--pn:#171c21;--pn2:#1f262c;--fg:#e6e9ec;--mut:#98a3ad;--ac:#e8a94b;--ac2:#62b3ad;--ok:#6fcf97;--bad:#f2786b;--ln:#2a323a;--r:4px;--disp:Inter,system-ui,sans-serif;--ui:Inter,system-ui,sans-serif;--num:'JetBrains Mono',ui-monospace,monospace;--onac:#1a1208}
+.bS{--bg:#15110e;--pn:#1f1914;--pn2:#28211a;--fg:#ece2d0;--mut:#ab9c85;--ac:#dba24a;--ac2:#dba24a;--ok:#93c47d;--bad:#e48a76;--ln:#3a3026;--r:6px;--disp:'Newsreader',Georgia,serif;--ui:Inter,system-ui,sans-serif;--num:Inter,system-ui,sans-serif;--ink:'IM Fell English',Georgia,serif;--onac:#1a1208}
+.b .disp{font-family:var(--disp);font-weight:600;letter-spacing:.005em}.bC .disp{font-weight:600;letter-spacing:-.01em}
+.b .num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.b svg.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bC svg.ic{stroke-width:1.5}
+/* botões e estados */
+.b .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:var(--r);border:1px solid var(--ln);background:var(--pn2);color:var(--fg);font:600 14px var(--ui);cursor:pointer;transition:background-color .14s cubic-bezier(.2,0,0,1),transform .14s cubic-bezier(.2,0,0,1),border-color .14s}
+.b .btn.pri{background:var(--ac);color:var(--onac);border-color:transparent}
+.b .btn:hover,.b .btn.is-hover{border-color:var(--ac);background:color-mix(in srgb,var(--pn2) 80%,var(--ac) 20%)}
+.b .btn.pri:hover,.b .btn.pri.is-hover{background:color-mix(in srgb,var(--ac) 88%,#fff 12%)}
+.b .btn:active,.b .btn.is-press{transform:scale(.97)}
+.b .btn:focus-visible,.b .btn.is-focus{outline:2px solid var(--fg);outline-offset:2px}
+.b .btn.is-ok{border-color:var(--ok);color:var(--ok)}.b .btn.is-err{border-color:var(--bad);color:var(--bad)}
+.b .btn:disabled,.b .btn.is-dis{opacity:.45;cursor:not-allowed;transform:none}
+.b .chip{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border-radius:99px;border:1px solid var(--ln);font-size:12px;color:var(--mut);background:transparent}
+.bC .chip{border-radius:3px}
+.b .chip.on{color:var(--onac);background:var(--ac);border-color:transparent}
+.b .chip.warn{color:var(--ac);border-color:var(--ac)}.b .chip.dmg{color:var(--bad);border-color:var(--bad)}
+.b .bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--fg) 12%,transparent);overflow:hidden}.bC .bar{height:6px;border-radius:2px}
+.b .bar>i{display:block;height:100%;border-radius:inherit;background:var(--ok)}
+.b .bar.low>i{background:var(--bad)}.b .bar.pf>i{background:var(--ac2)}
+.b .rule{height:1px;background:var(--ln);border:0;margin:10px 0}
+.b .lbl{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.b .k{font-size:12px;color:var(--mut)}
+/* mocks */
+.mock{border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--bg)}
+.desk{display:grid;grid-template-columns:168px 1fr;min-width:880px;min-height:430px}
+.rail{background:var(--pn);border-right:1px solid var(--ln);padding:12px 8px;display:flex;flex-direction:column;gap:2px}
+.rail .brand{display:flex;gap:8px;align-items:center;padding:6px 8px 14px}
+.rail .brand b{font:700 15px var(--disp);letter-spacing:.06em}
+.rail a{display:flex;gap:9px;align-items:center;min-height:40px;padding:0 10px;border-radius:var(--r);color:var(--mut);font-size:14px;text-decoration:none}
+.rail a.on{color:var(--fg);background:var(--pn2)}
+.bC .rail{width:168px}
+.topbar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--ln)}
+.topbar h4{margin:0;font-size:20px}.topbar .sp{flex:1}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:0}
+.split>section{padding:14px 16px;min-width:0}.split>section+section{border-left:1px solid var(--ln);background:color-mix(in srgb,var(--pn) 60%,var(--bg))}
+.ini{display:grid;gap:8px}
+.cardA{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:10px;background:var(--pn);border:1px solid var(--ln);border-radius:var(--r)}
+.cardA.act{border-color:var(--ac);background:var(--pn2)}
+.face{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:var(--pn2);border:1px solid var(--ln);font:700 15px var(--disp);color:var(--ac)}
+.rowC{display:grid;grid-template-columns:30px 1.3fr 1fr 1fr auto;gap:10px;align-items:center;min-height:46px;padding:4px 8px;border-bottom:1px solid var(--ln);font-size:13px}
+.rowC.act{background:var(--pn2);box-shadow:inset 0 0 0 1px var(--ac)}
+.rowS{display:grid;grid-template-columns:24px 1fr 112px auto;gap:10px;align-items:center;min-height:52px;padding:6px 8px;border-bottom:1px solid var(--ln)}
+.rowS.act{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 16%,transparent),transparent 80%)}
+.rowS .nm{font:600 17px var(--disp)}
+.stat{display:grid;gap:6px;margin:8px 0}.stat .line{display:flex;justify-content:space-between;align-items:baseline}
+.stat .big{font:700 22px var(--num);font-variant-numeric:tabular-nums}
+.roll{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--ln);border-radius:var(--r);background:var(--pn)}
+.roll .res{font:700 20px var(--num)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+/* mobile */
+.phone{width:340px;flex:none;border:1px solid var(--ln);border-radius:26px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;min-height:640px}
+.phones{display:flex;flex-wrap:wrap;gap:16px}
+.mh{display:flex;align-items:center;gap:10px;padding:8px 12px;min-height:56px;border-bottom:1px solid var(--ln);background:var(--pn)}
+.mh .t{flex:1;min-width:0}.mh .t b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mh .t span{font-size:11px;color:var(--mut)}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r);border:1px solid var(--ln);background:transparent;color:var(--fg)}
+.mbody{padding:12px;display:flex;flex-direction:column;gap:12px;flex:1}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ln);background:var(--pn);padding-bottom:6px}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:10.5px;color:var(--mut);text-decoration:none}
+.tabs a.on{color:var(--ac)}
+.step{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center}
+.step .btn{padding:0;justify-content:center;font-size:20px}
+.panelM{padding:12px;border-radius:var(--r);border:1px solid var(--ln);background:var(--pn)}
+.bC .panelM{background:transparent;border-left:0;border-right:0;border-radius:0;padding:10px 0}
+.def{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.def div{padding:8px 4px;border:1px solid var(--ln);border-radius:var(--r)}.def b{display:block;font:700 20px var(--num)}
+.bC .def div{border:0;border-top:1px solid var(--ln);border-radius:0}
+.spell{border-bottom:1px solid var(--ln);padding:10px 0}
+.spell .hd{display:flex;align-items:center;gap:10px;min-height:44px}.spell .hd .nm{flex:1;font:600 17px var(--disp)}
+.spell .bd{padding:4px 0 6px;font-size:13px;color:var(--mut)}
+.bS .ink{font:16px/1.55 var(--ink);color:var(--fg)}
+.spell.card{border:1px solid var(--ln);border-radius:var(--r);padding:10px;background:var(--pn);margin-bottom:8px}
+.fan{background:var(--pn);border:1px dashed var(--ln);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--mut);margin-top:10px}
+.toast{position:relative;margin:0 12px 10px;padding:10px 12px;border-radius:var(--r);background:var(--pn2);border:1px solid var(--ln);font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.glyph{width:12px;height:12px;border-radius:50%;background:var(--ac)}
+/* laboratório */
+.lab{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.lab>*{min-width:0}
+.die{width:54px;height:54px;border-radius:10px;border:1px solid var(--ln);background:var(--pn2);display:grid;place-items:center;font:700 26px var(--num);color:var(--fg)}
+.dice{display:flex;gap:10px;margin:10px 0}
+.float{position:absolute;right:12px;top:-4px;font:700 18px var(--num);color:var(--bad);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.b .btn{transition:none}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-sword" viewBox="0 0 24 24"><path d="M14 4l6-1-1 6-9 9-3-3zM7 14l-3 3 3 3 3-3M5 19l-1 1"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L6 13h5l-1 8 8-11h-5z"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v1H10M8 4a2 2 0 0 0-2 2v12a2 2 0 0 1-2 2h12a2 2 0 0 0 2-2v-9M9 11h6M9 15h5"/></symbol>
+<symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></symbol>
+<symbol id="i-lantern" viewBox="0 0 24 24"><path d="M10 3h4M12 3v2M8 8a4 3 0 0 1 8 0v8a4 3 0 0 1-8 0zM8 8h8M8 16h8M12 8v8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-hall" viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10M10 20v-6h4v6"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/></symbol>
+</defs></svg>
+<main>
+<h1>Taverna Infinita 2.0 — Fase 03: direção criativa</h1>
+<p class="mut">Estudos visuais conceituais · 09/12/2026 · nenhum código do produto, produção ou banco foi alterado. A prototipação completa é a Fase 04.</p>
+<nav class="toc" aria-label="Seções"><a href="#r">Recomendação</a><a href="#vp">Verificado × proposto</a><a href="#pA">Prancha A</a><a href="#pC">Prancha C</a><a href="#pS">Prancha A+C+B</a><a href="#mov">Movimento</a><a href="#lab">Laboratório</a><a href="#aud">Auditoria</a><a href="#mx">Decisão</a><a href="#tok">Tokens</a><a href="#rk">Riscos</a></nav>
+
+<h2 id="r">Recomendação</h2>
+<div class="box"><p><b>Seguir a síntese (prancha 3):</b> a atmosfera de <b>A</b> (madeira escura, âmbar de lanterna, serifa nos títulos) com a clareza de <b>C</b> (listas densas, mestre-detalhe, números tabulares, alvos de 44 px), e a camada <b>B</b> (papel e tinta) só no grimório, no diário e nas crônicas.</p>
+<ul><li>A é a mais fiel à marca atual, mas mantém o excesso de cartões e molduras que a auditoria apontou.</li><li>C resolve densidade e mobile melhor, porém perde o clima de taverna e vira ferramenta fria.</li><li>A síntese usa cartão só para personagem, lista para o resto, e deixa a cor âmbar para o que pede ação ou o turno ativo.</li></ul>
+<p class="mut">É uma hipótese criativa para a sua avaliação, não um resultado aprovado. As três pranchas usam o mesmo conteúdo fictício para comparar de forma justa.</p></div>
+
+<h2 id="vp">O que é estudo, o que foi verificado, o que falta</h2>
+<div class="grid2">
+<div class="box"><span class="tag pill-v">Verificado</span><ul><li>Contrastes das paletas, calculados por mim com a fórmula WCAG 2.x (tabelas abaixo; é cálculo, não teste em tela real).</li><li>Chance de 3d6 ≤ 12 = 160/216 = 74,1%, conferida por contagem.</li><li>O commit <code>8cc05e5</code> existe e é o baseline: 41 arquivos, e a única diferença de código para a <code>main</code> é o <code>config.js</code> sem backend.</li><li>Os mocks abaixo renderizam neste artifact; testei o código da página, não o produto.</li></ul></div>
+<div class="box"><span class="tag pill-p">Estudo visual / proposta</span><ul><li>Toda estética, tipografia, ícones (desenhados por mim para este estudo), densidade, copy e storyboard.</li><li>Valores de personagens e magias são fictícios (campanha demo).</li><li>Referências externas: só as da Fase 02 (busca web), sem capturas oficiais. Nenhuma foi inventada ou copiada.</li></ul></div>
+<div class="box"><span class="tag">Pendente</span><ul><li>Regras GURPS (críticos, alcance, condições) a validar em fonte antes de qualquer implementação. Os mocks mostram só a margem de sucesso, não limiares de crítico.</li><li>Lighthouse/Core Web Vitals, contraste medido em dispositivo, leitor de tela, dispositivo físico, sincronização e Supabase isolado.</li><li>Skills do Hub não acessíveis nesta sessão; apliquei os princípios de forma nativa.</li><li>Push: a branch <code>claude/dev-v2</code> aceita; <code>dev</code> e a tag <code>v0-prod-baseline</code> ficam só locais (não são backup remoto).</li></ul></div>
+</div>
+
+<div id="boards"></div>
+
+<h2 id="mov">Linguagem de movimento (vale para as três)</h2>
+<p>Movimento comunica resultado e estado; nunca decide uma regra, nunca bloqueia ação. Stack nativa: CSS, Web Animations, View Transitions com detecção, <code>&lt;dialog&gt;</code>, Pointer Events, Canvas, WebAudio opcional.</p>
+<div class="tw"><table><thead><tr><th>Evento</th><th>Duração / easing</th><th>Intensidade e gatilho</th><th>Com movimento reduzido</th></tr></thead><tbody>
+<tr><td>Toque, hover, foco</td><td>80–140 ms · <code>cubic-bezier(.2,0,0,1)</code></td><td>Cor/borda e escala 0,97 ao pressionar</td><td>Só cor e borda</td></tr>
+<tr><td>Rolagem de 3d6</td><td>500–650 ms · saída suave</td><td>3 dados giram e pousam; o resultado já foi sorteado antes. Mostra total, margem e chance</td><td>Aparece o resultado, sem giro</td></tr>
+<tr><td>Dano</td><td>300 ms barra + 600 ms número</td><td>Barra encolhe; “−4” sobe e some; vermelho só no número, com ícone</td><td>Barra muda direto; número fixo por 2 s</td></tr>
+<tr><td>Cura</td><td>300 ms</td><td>Barra cresce; “+3” em verde com ícone</td><td>Idem</td></tr>
+<tr><td>PV/PF baixos, condição</td><td>Estado, sem loop</td><td>Chip de condição com contador de turnos; baixo vira cor + texto, sem piscar</td><td>Igual (já é estático)</td></tr>
+<tr><td>Turno</td><td>220 ms</td><td>Marcador de turno desliza para a próxima linha</td><td>Troca instantânea</td></tr>
+<tr><td>Navegação / folha</td><td>220 ms · View Transition se houver suporte</td><td>Lista → detalhe expande; folha sobe de baixo</td><td>Corte ou fade de 100 ms</td></tr>
+<tr><td>Grimório / inventário</td><td>180 ms</td><td>Magia expande no lugar; “Lançar” debita PF com aviso e desfazer</td><td>Sem deslize</td></tr>
+<tr><td>Avisos</td><td>220 ms · permanência 4 s</td><td>Faixa no rodapé acima das abas, nunca sobre o conteúdo; ação “Desfazer”</td><td>Sem deslize</td></tr>
+<tr><td>Carregamento</td><td>Indeterminado</td><td>Esqueleto estático das linhas; “Salvo/Salvando” discreto</td><td>Igual</td></tr>
+<tr><td>Som (opcional)</td><td>&lt; 300 ms</td><td>Desligado por padrão; só após toque; nunca único canal</td><td>Respeita também o mudo do sistema</td></tr>
+</tbody></table></div>
+<p><b>Alternativas ao arrastar:</b> mover item por menu “Mover para…” e botões subir/descer; alça de arrastar só no desktop, com área de 44 px e <code>touch-action:none</code> apenas nela. Todo gesto (deslizar entre abas, segurar) tem um botão equivalente.</p>
+
+<h2 id="lab">Laboratório de movimento (interativo)</h2>
+<p class="mut">Protótipo de linguagem, não do produto. Usa o tema da síntese. Respeita o movimento reduzido do seu aparelho.</p>
+<div class="lab b bS" style="padding:14px;border-radius:10px;border:1px solid var(--ln)">
+<div class="panelM"><div class="lbl">Rolagem 3d6 · NH <span class="num">12</span> · chance <span class="num">74%</span></div>
+<div class="dice" id="dice" aria-hidden="true"><div class="die">?</div><div class="die">?</div><div class="die">?</div></div>
+<button class="btn pri" id="rollBtn" type="button"><svg class="ic"><use href="#i-dice"/></svg>Rolar</button>
+<p id="rollOut" class="num" style="margin:10px 0 0;min-height:48px" role="status" aria-live="polite">Toque em Rolar.</p></div>
+<div class="panelM" style="position:relative"><div class="lbl">PV · Mira Tessaly (fictícia)</div>
+<div class="stat"><div class="line"><span class="k">Pontos de vida</span><span class="big" id="pvNum">6 / 9</span></div><div class="bar" id="pvBar"><i style="width:66.7%"></i></div></div>
+<span class="float" id="pvFloat" aria-hidden="true"></span>
+<div class="acts"><button class="btn" id="dmg" type="button"><svg class="ic"><use href="#i-sword"/></svg>Dano −3</button><button class="btn" id="heal" type="button"><svg class="ic"><use href="#i-heart"/></svg>Cura +2</button><button class="btn" id="undo" type="button">Desfazer</button></div>
+<p id="pvOut" class="k" style="margin:10px 0 0;min-height:20px" role="status" aria-live="polite"></p></div>
+</div>
+
+<h2 id="aud">Como cada direção responde à auditoria</h2>
+<div class="tw"><table><thead><tr><th>Problema (Fase 01)</th><th>A refinada</th><th>C refinada</th><th>A+C+B (recomendada)</th></tr></thead><tbody>
+<tr><td>Cabeçalho mobile ocupa ~460 de 844 px</td><td>Cabeçalho de 56 px, modo e busca no menu</td><td>56 px, só ícones</td><td>56 px: nome da campanha, estado “Salvo”, busca; ferramentas e modo vão para a folha “Mais”</td></tr>
+<tr><td>Alvos de toque pequenos</td><td>44 px nos controles principais</td><td>44 px; densidade vem das linhas, não de botões menores</td><td>44 px como meta de design; chips de 28 px só informativos</td></tr>
+<tr><td>Grimório/Biblioteca vazam no celular</td><td>Cartão por magia</td><td>Linha com colunas essenciais; detalhe expande</td><td>Linha expansível; sem tabela larga</td></tr>
+<tr><td>Repetição de cartões</td><td class="bad">Continua (a menor mudança)</td><td class="ok">Quase sem cartões</td><td class="ok">Cartão só para personagem; resto em lista</td></tr>
+<tr><td>Avisos sobrepostos</td><td>Faixa acima das abas</td><td>Faixa acima das abas</td><td>Faixa acima das abas + Desfazer</td></tr>
+<tr><td>Falta de feedback</td><td>Barras e números animados</td><td>Barras, mono e margem de sucesso</td><td>Linguagem de movimento acima</td></tr>
+</tbody></table></div>
+
+<h2 id="mx">Matriz de decisão</h2>
+<div class="tw"><table><thead><tr><th>Critério</th><th>A</th><th>C</th><th>A+C+B</th></tr></thead><tbody>
+<tr><td>Reconhecimento da marca</td><td class="ok">Máximo</td><td class="bad">Baixo</td><td class="ok">Alto</td></tr>
+<tr><td>Leitura em sessão (mesa, luz baixa)</td><td>Boa</td><td class="ok">Muito boa</td><td class="ok">Muito boa</td></tr>
+<tr><td>Densidade de informação</td><td class="bad">Baixa</td><td class="ok">Alta</td><td>Alta, com respiro</td></tr>
+<tr><td>Mobile e ultrawide</td><td>Médio</td><td class="ok">Bom</td><td class="ok">Bom</td></tr>
+<tr><td>Imersão / personalidade</td><td class="ok">Alta</td><td class="bad">Baixa</td><td class="ok">Alta e contida</td></tr>
+<tr><td>Custo de implementação</td><td class="ok">Menor</td><td>Médio</td><td>Médio (tokens + 3 padrões de lista)</td></tr>
+<tr><td>Risco principal</td><td>Perpetua os problemas</td><td>Perde a alma</td><td>Equilibrar serifa, âmbar e papel sem ornamento</td></tr>
+</tbody></table></div>
+<p class="mut">Sem notas numéricas arbitrárias: a avaliação é qualitativa e deve ser julgada por você olhando as pranchas.</p>
+
+<h2 id="tok">Diretrizes de identidade (síntese) e tokens iniciais</h2>
+<ul>
+<li><b>Tipografia:</b> Newsreader nos títulos; Inter na interface; números tabulares em todos os valores de jogo; IM Fell English só em texto narrativo do grimório e do diário. Uma escala de 5 passos.</li>
+<li><b>Cor:</b> âmbar significa “ação ou turno ativo”; verde, vermelho e teal têm função semântica e sempre vêm com ícone ou texto. Dourado não vira borda de tudo.</li>
+<li><b>Superfícies:</b> três níveis de escuro quente; textura de madeira só em fundos grandes e nunca atrás de texto; sombras quase ausentes, a profundidade vem de contraste de superfície.</li>
+<li><b>Mestre × jogador:</b> pela tarefa. Jogador: Ficha, Ações, Inventário, Grimório, Diário. Mestre: Cena, Combate, Gente, Mundo, Notas, com painel mestre-detalhe e atalhos.</li>
+<li><b>Responsividade:</b> celular com abas e folhas; tablet em duas colunas; desktop em três; ultrawide limita a largura de leitura e usa colunas extras para log e notas.</li>
+</ul>
+<pre style="overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px">:root{
+ --bg:#15110e; --surface-1:#1f1914; --surface-2:#28211a; --line:#3a3026;
+ --fg:#ece2d0; --muted:#ab9c85; --accent:#dba24a; --on-accent:#1a1208;
+ --ok:#93c47d; --danger:#e48a76; --info:#62b3ad;
+ --font-title:'Newsreader',Georgia,serif; --font-ui:Inter,system-ui,sans-serif;
+ --font-narrative:'IM Fell English',Georgia,serif;
+ --dur-fast:140ms; --dur-base:220ms; --dur-roll:600ms; --ease:cubic-bezier(.2,0,0,1);
+ --hit:44px; --radius:6px; }</pre>
+
+<h2 id="rk">Riscos, limitações e decisões pendentes</h2>
+<ul>
+<li><b>Tema claro:</b> as pranchas são escuras; o tema claro do produto fica para a Fase 05.</li>
+<li><b>Fontes externas:</b> o produto atual não depende de fontes web; adotar Newsreader/Inter exige decidir entre fonte hospedada (privacidade, desempenho) e local. A medir na Fase 09.</li>
+<li><b>Ícones:</b> os desenhados aqui são estudo; um conjunto final exige revisão de traço e tamanho.</li>
+<li><b>Contraste:</b> o cálculo acima cobre os pares principais; falta medir estados (hover, desabilitado) e telas reais.</li>
+<li><b>Decisões suas:</b> aprovar a síntese, ou pedir ajuste (mais A, mais C, mais B); dizer se Jogador e Mestre devem diferir também por cor de acento.</li>
+</ul>
+<p class="mut">Nenhum projeto original foi alterado: Online, taverna-infinita normal e demais projetos permanecem como estavam. Aguardando sua aprovação da direção visual. Não avancei para a Fase 04.</p>
+</main>
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function I(n){return '<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';}
+var C=[{n:'Ilsa Vaurenne',r:'Batedora',pv:10,pm:10,pf:11,pfm:11,i:14,c:''},{n:'Mira Tessaly',r:'Aprendiz de magia',pv:6,pm:9,pf:10,pfm:10,i:12,c:'Atordoada · 2 turnos',act:1},{n:'Bertrand do Escudo',r:'Guarda',pv:13,pm:13,pf:12,pfm:12,i:11,c:''},{n:'Lobo Cinzento',r:'Adversário',pv:8,pm:11,pf:0,pfm:0,i:10,c:'',foe:1}];
+function bar(v,m,cls){var p=m?Math.max(0,Math.round(100*v/m)):0;return '<div class="bar '+(cls||'')+'" role="img" aria-label="'+v+' de '+m+'"><i style="width:'+p+'%"></i></div>';}
+function ini(x){return x.n.split(' ').map(function(w){return w[0]}).slice(0,2).join('');}
+var NAVM=[['hall','Cena'],['sword','Combate',1],['person','Gente'],['map','Mundo'],['scroll','Notas']];
+function rail(v){return '<aside class="rail"><div class="brand">'+I('lantern')+'<b class="disp">'+(v==='C'?'TAVERNA':'Taverna')+'</b></div>'+NAVM.map(function(x){return '<a href="#" onclick="return false" class="'+(x[2]?'on':'')+'">'+I(x[0])+x[1]+'</a>'}).join('')+'</aside>';}
+function roll(){return '<div class="roll"><span class="lbl">Criar Fogo · NH 12</span><span class="res num">3d6 = 9</span><span class="chip warn">Sucesso por 3</span><span class="k num">chance 74%</span></div>';}
+function detail(v){var m=C[1];return '<h4 class="disp" style="font-size:'+(v==='C'?'18':'24')+'px;margin:0">'+m.n+'</h4><div class="k">'+m.r+' · Jogadora C (fictícia)</div>'+
+'<div class="stat"><div class="line"><span class="lbl">PV</span><span class="big">'+m.pv+' / '+m.pm+'</span></div>'+bar(m.pv,m.pm,'')+'</div>'+
+'<div class="stat"><div class="line"><span class="lbl">PF</span><span class="big">'+m.pf+' / '+m.pfm+'</span></div>'+bar(m.pf,m.pfm,'pf')+'</div>'+
+'<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><span class="chip warn">'+I('hourglass')+m.c+'</span></div>'+roll()+
+'<div class="acts"><button class="btn pri" type="button">'+I('sword')+'Dano</button><button class="btn" type="button">'+I('heart')+'Cura</button><button class="btn" type="button">Condição</button><button class="btn" type="button">'+I('flask')+'Lançar</button></div>';}
+function list(v){
+ if(v==='A')return '<div class="ini">'+C.map(function(x){return '<div class="cardA'+(x.act?' act':'')+'"><div class="face">'+ini(x)+'</div><div><div style="display:flex;justify-content:space-between;gap:8px"><b class="disp" style="font-size:18px">'+x.n+'</b><span class="k num">Iní '+x.i+'</span></div><div class="k">'+x.r+(x.c?' · '+x.c:'')+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">'+bar(x.pv,x.pm,x.pv/x.pm<.4?'low':'')+bar(x.pf,x.pfm,'pf')+'</div></div></div>'}).join('')+'</div>';
+ if(v==='C')return '<div role="table"><div class="rowC lbl" style="min-height:30px"><span>#</span><span>Nome</span><span>PV</span><span>PF</span><span>Cond.</span></div>'+C.map(function(x){return '<div class="rowC'+(x.act?' act':'')+'"><span class="num">'+x.i+'</span><b>'+x.n+'</b><span class="num" style="display:grid;gap:3px">'+x.pv+'/'+x.pm+bar(x.pv,x.pm,x.pv/x.pm<.4?'low':'')+'</span><span class="num" style="display:grid;gap:3px">'+(x.pfm?x.pf+'/'+x.pfm+bar(x.pf,x.pfm,'pf'):'—')+'</span><span>'+(x.c?'<span class="chip warn">'+I('hourglass')+'2</span>':'')+'</span></div>'}).join('')+'</div>';
+ return '<div>'+C.map(function(x){return '<div class="rowS'+(x.act?' act':'')+'"><span style="color:var(--ac)">'+(x.act?I('lantern'):'')+'</span><div><div class="nm">'+x.n+'</div><div class="k">'+x.r+(x.c?' · '+x.c:'')+'</div></div><div style="display:grid;gap:4px"><span class="k num">PV '+x.pv+'/'+x.pm+'</span>'+bar(x.pv,x.pm,x.pv/x.pm<.4?'low':'')+'</div><span class="k num">Iní '+x.i+'</span></div>'}).join('')+'</div>';}
+function desk(v){return '<div class="mock scroll-in"><div class="desk">'+rail(v)+'<div><div class="topbar">'+(v==='A'?'<h4 class="disp">Combate · Rodada 3</h4>':'<h4 class="disp">Combate <span class="k">· Rodada 3</span></h4>')+'<span class="sp"></span><span class="chip">'+I('search')+'Buscar <span class="num">Ctrl K</span></span><button class="btn" type="button">'+I('dice')+'Rolar</button><span class="chip on">Mestre</span></div><div class="split"><section aria-label="Iniciativa"><div class="lbl" style="margin-bottom:8px">Iniciativa</div>'+list(v)+'</section><section aria-label="Detalhe">'+detail(v)+'</section></div></div></div></div>';}
+function mh(t,s){return '<div class="mh"><button class="ib" type="button" aria-label="Menu">'+I('menu')+'</button><div class="t"><b class="disp">'+t+'</b><span><span class="glyph" style="display:inline-block;width:8px;height:8px;margin-right:5px"></span>'+s+'</span></div><button class="ib" type="button" aria-label="Buscar">'+I('search')+'</button></div>';}
+function tabs(a){var T=[['person','Ficha'],['sword','Ações'],['bag','Itens'],['flask','Grimório'],['scroll','Diário']];return '<nav class="tabs" aria-label="Seções do jogador">'+T.map(function(x,i){return '<a href="#" onclick="return false" class="'+(i===a?'on':'')+'">'+I(x[0])+x[1]+'</a>'}).join('')+'</nav>';}
+function step(l,v,m,cls,ic){return '<div class="panelM"><div class="line" style="display:flex;justify-content:space-between;align-items:baseline"><span class="lbl">'+I(ic)+' '+l+'</span><span class="stat"><span class="big num" style="font:700 26px var(--num)">'+v+' <span class="k">/ '+m+'</span></span></span></div>'+bar(v,m,cls)+'<div class="step" style="margin-top:10px"><button class="btn" type="button" aria-label="Menos">−</button><span class="k" style="text-align:center">Ajustar '+l+'</span><button class="btn" type="button" aria-label="Mais">+</button></div></div>';}
+function ficha(v){return '<div class="phone">'+mh('Mira Tessaly','A Última Lanterna · Salvo')+'<div class="mbody"><div class="k">Aprendiz de magia · Jogadora C (ficha fictícia)</div>'+step('PV',6,9,'','heart')+step('PF',10,10,'pf','bolt')+'<div class="def"><div><span class="k">Esquiva</span><b>8</b></div><div><span class="k">Aparar</span><b>—</b></div><div><span class="k">Bloquear</span><b>—</b></div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip warn">'+I('hourglass')+'Atordoada · 2 turnos</span></div></div><div class="toast"><span>PV −3 aplicado</span><button class="btn" style="min-height:36px" type="button">Desfazer</button></div>'+tabs(0)+'</div>';}
+function spells(v){var S=[['Luz','L/T','1','1 seg.','1 min.'],['Criar Fogo','Fogo','2','1 seg.','1 min.'],['Passo Leve (fictícia)','Movimento','2','1 seg.','5 min.']];
+ return '<div class="phone">'+mh('Grimório','Mira Tessaly · PF 10/10')+'<div class="mbody"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip on">Todas</span><span class="chip">Castáveis agora</span><span class="chip">Favoritas</span></div>'+
+ S.map(function(s,i){var open=i===1;var body='<div class="bd">'+(v==='S'?'<p class="ink" style="margin:0 0 8px">Uma chama pequena nasce na ponta dos dedos e dura enquanto o mago a sustenta.</p>':'')+'Custo '+s[2]+' PF · tempo '+s[3]+' · duração '+s[4]+' · escola '+s[1]+'</div><div class="acts" style="margin:0"><button class="btn pri" type="button">'+I('flask')+'Lançar · NH 12 · 74%</button></div>';
+  return '<div class="spell'+(v==='A'?' card':'')+'"><div class="hd"><span class="nm">'+s[0]+'</span><span class="chip num">'+s[2]+' PF</span><span class="k">'+(open?'▴':'▾')+'</span></div>'+(open?body:'')+'</div>'}).join('')+'</div>'+tabs(3)+'</div>';}
+var P={A:{id:'pA',t:'Prancha A — Taverna Viva, refinada',tag:'Evolução da marca atual',d:'Madeira escura e luz de lanterna; serifa Cormorant nos títulos; personagens e magias em cartões emoldurados. Atmosfera máxima, densidade menor.',pal:[['Fundo','#17110c'],['Superfície','#241a12'],['Texto','#efe3cf'],['Suave','#b3a088'],['Âmbar','#e0ae55'],['Verde','#9cc27f'],['Vermelho','#e0806e']],cr:'Texto 14,8:1 · suave 7,4:1 · âmbar 9,2:1 · verde 9,3:1 · vermelho 6,7:1 (sobre o fundo)',ty:['Cormorant Garamond 600 · títulos','Inter · interface e dados','Números em Inter tabular']},
+C:{id:'pC',t:'Prancha C — Mesa Tática, refinada',tag:'Clareza e eficiência',d:'Quase sem cartões: linhas densas, mestre-detalhe, números em monoespaçada, tom frio com âmbar para ação e teal para informação. Melhor leitura; menos alma.',pal:[['Fundo','#0f1215'],['Superfície','#171c21'],['Texto','#e6e9ec'],['Suave','#98a3ad'],['Âmbar','#e8a94b'],['Teal','#62b3ad'],['Verde','#6fcf97'],['Vermelho','#f2786b']],cr:'Texto 15,4:1 · suave 7,3:1 · âmbar 9,1:1 · teal 7,7:1 · verde 9,9:1 · vermelho 6,9:1',ty:['Inter 600 · títulos e interface','JetBrains Mono · valores de jogo','Sem serifa']},
+S:{id:'pS',t:'Prancha 3 — Síntese A + C com toques de B',tag:'Recomendada',d:'Madeira e âmbar de A, listas e mestre-detalhe de C. Serifa Newsreader nos títulos; papel e tinta (IM Fell English) apenas em texto narrativo do grimório. Cartão só para personagem; âmbar marca o turno ativo.',pal:[['Fundo','#15110e'],['Superfície','#1f1914'],['Texto','#ece2d0'],['Suave','#ab9c85'],['Âmbar','#dba24a'],['Verde','#93c47d'],['Vermelho','#e48a76'],['Tinta (B)','#d9c9a3']],cr:'Texto 14,6:1 · suave 7,0:1 · âmbar 8,3:1 · verde 9,3:1 · vermelho 7,3:1 · tinta 11,5:1 · texto escuro sobre âmbar 8,2:1',ty:['Newsreader 600 · títulos','Inter · interface','IM Fell English · narrativa (B)','Números tabulares']}};
+var out='';
+['A','C','S'].forEach(function(k){var p=P[k];
+ out+='<section class="board" id="'+p.id+'"><header><h2>'+p.t+'</h2><span class="tag '+(k==='S'?'pill-p':'')+'">'+p.tag+'</span></header><p>'+p.d+'</p>'+
+ '<div class="sw">'+p.pal.map(function(c){return '<div><i style="background:'+c[1]+'"></i>'+c[0]+'<br><code>'+c[1]+'</code></div>'}).join('')+'</div><p class="mut" style="font-size:.8rem">Contraste calculado (WCAG): '+p.cr+'.</p>'+
+ '<div class="b b'+k+'"><div class="spec"><div class="pane"><div class="lbl">Tipografia</div><div class="disp" style="font-size:30px;line-height:1.1;margin:6px 0">A Última Lanterna</div><div style="font-size:14px">Interface em Inter: <span class="num">PV 6/9 · NH 12 · 74%</span></div><div class="k" style="margin-top:6px">'+p.ty.join(' · ')+'</div></div>'+
+ '<div class="pane"><div class="lbl">Ícones (traço único, estudo)</div><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;color:var(--ac)">'+['sword','heart','bolt','flask','bag','dice','shield','scroll','hourglass','lantern'].map(function(n){return '<span style="display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--ln);border-radius:var(--r)">'+I(n)+'</span>'}).join('')+'</div></div></div>'+
+ '<div class="pane" style="margin-bottom:12px"><div class="lbl">Estados do botão</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn pri" type="button">Normal</button><button class="btn pri is-hover" type="button">Hover</button><button class="btn pri is-focus" type="button">Foco</button><button class="btn pri is-press" type="button">Pressionado</button><button class="btn is-ok" type="button">Sucesso</button><button class="btn is-err" type="button">Erro</button><button class="btn pri is-dis" type="button" disabled>Desabilitado</button></div></div>'+
+ '<h3>Mesa do Mestre · desktop <span class="k">(role para o lado se a tela for estreita)</span></h3><div class="scroll">'+desk(k)+'</div>'+
+ '<h3>Jogador · ficha e grimório · celular (340 px)</h3><div class="scroll"><div class="phones">'+ficha(k)+spells(k)+'</div></div>'+
+ '<div class="fan">'+({A:'Resposta à auditoria: cabeçalho de 56 px e magias em cartões (sem tabela). Limite: a repetição de cartões persiste.',C:'Resposta à auditoria: cabeçalho de 56 px, listas densas, sem cartões. Limite: pouca atmosfera de taverna.',S:'Resposta à auditoria: cabeçalho de 56 px, listas e mestre-detalhe, cartão só para personagem, narrativa em papel e tinta no grimório, avisos acima das abas.'})[k]+'</div></div></section>';});
+document.getElementById('boards').innerHTML=out;
+// laboratório
+var dice=document.getElementById('dice'),rollOut=document.getElementById('rollOut');
+function rnd(){var a=new Uint32Array(3);crypto.getRandomValues(a);return [].map.call(a,function(x){return x%6+1});}
+document.getElementById('rollBtn').onclick=function(){var r=rnd(),t=r[0]+r[1]+r[2],ms=t<=12?(12-t):(t-12);var els=dice.children;
+ function done(){for(var i=0;i<3;i++)els[i].textContent=r[i];rollOut.innerHTML='3d6 = <b>'+t+'</b> · NH 12 · '+(t<=12?'<span class="ok">Sucesso por '+(12-t)+'</span>':'<span class="bad">Falha por '+(t-12)+'</span>')+'<br><span class="k">Resultado sorteado antes da animação; críticos ficam para validar nas regras.</span>';}
+ if(reduce||!els[0].animate){done();return;}
+ var n=0;for(var i=0;i<3;i++){(function(i){els[i].textContent='·';var a=els[i].animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(-18px) rotate(240deg)'},{transform:'translateY(0) rotate(360deg)'}],{duration:520+i*60,easing:'cubic-bezier(.2,0,0,1)'});a.onfinish=function(){els[i].textContent=r[i];if(++n===3)done();};})(i);}};
+var pv=6,last=null,pvNum=document.getElementById('pvNum'),pvBar=document.getElementById('pvBar'),pvOut=document.getElementById('pvOut'),fl=document.getElementById('pvFloat');
+function draw(d){pvNum.textContent=pv+' / 9';pvBar.className='bar'+(pv<=3?' low':'');pvBar.firstChild.style.transition=reduce?'none':'width .3s cubic-bezier(.2,0,0,1)';pvBar.firstChild.style.width=Math.round(pv/9*100)+'%';
+ if(d){fl.textContent=(d<0?'−':'+')+Math.abs(d);fl.style.color=d<0?'var(--bad)':'var(--ok)';if(!reduce&&fl.animate)fl.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-22px)'}],{duration:600,easing:'ease-out'});else{fl.style.opacity=1;setTimeout(function(){fl.style.opacity=0},2000);}
+ pvOut.textContent=(d<0?'Dano ':'Cura ')+Math.abs(d)+' aplicado. PV '+pv+' de 9'+(pv<=3?' (baixo)':'')+'.';}}
+function chg(d){last=pv;pv=Math.max(0,Math.min(9,pv+d));draw(d);}
+document.getElementById('dmg').onclick=function(){chg(-3)};document.getElementById('heal').onclick=function(){chg(2)};
+document.getElementById('undo').onclick=function(){if(last!==null){pv=last;last=null;draw(0);pvOut.textContent='Ação desfeita. PV '+pv+' de 9.';}};
+})();
+</script>
