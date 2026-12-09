@@ -50,7 +50,7 @@
           db.saveState === 'erro' ? h('p.alert.err', 'Falha de gravação: ' + db.lastError) : null,
           !enc && !(gm && (pendingCanon.length || decisions.length)) ? h('p.muted', 'Nada pendente.') : null)),
       h('div.panel', h('div.row.between', h('h3', 'O grupo'), h('a', { href: '#/aventureiros' }, 'Todos os aventureiros')),
-        party.length ? h('div.cards', party.map(a => { const d = ch.derived(a); return h('div.ccard', h('div.top', TI.views.portraitEl(a.portrait), h('div', h('a.nm', { href: '#/aventureiros/' + a.id }, a.name), h('div.meta', [a.race, a.profession, a.player].filter(Boolean).join(' · ')))),
+        party.length ? h('div.cards', party.map(a => { const d = ch.derived(a); return h('div.ccard', h('div.top', TI.views.portraitEl(a.portrait, null, a.name, a.category), h('div', h('a.nm', { href: '#/aventureiros/' + a.id }, a.name), h('div.meta', [a.race, a.profession, a.player].filter(Boolean).join(' · ')))),
           h('div.bars', meterSmall('PV', d.hpCur, d.HP), meterSmall('PF', d.fpCur, d.FP, 'fp'))); })) : TI.ui.emptyState('Nenhum aventureiro', 'Crie o primeiro personagem do grupo.', h('button.btn.primary', { onclick: () => go('aventureiros') }, 'Criar personagem'))),
       h('div.panel', h('h3', 'Contratos abertos'), quests.length ? h('ul.log', quests.map(q => h('li', h('a', { href: '#/contratos' }, q.title), ' ', badge(q.status)))) : h('p.muted', 'Nenhum contrato aberto.')));
   } });
