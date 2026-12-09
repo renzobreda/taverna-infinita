@@ -71,3 +71,7 @@ Regras GURPS (críticos, alcance, condições) a validar; Lighthouse/Core Web Vi
 ## 05G (Diário, Biblioteca e Atlas recompostos)
 - Diário: cartões de sessão com número em destaque e estado (em andamento com brilho). Atlas: mapas raiz como blocos com ícone, selos e submapas. Biblioteca: tabela com cabeçalho fixo, linhas alternadas e regra em fonte narrativa (mesmos dados e filtros).
 - Verificado: sem rolagem horizontal (18+13 rotas × 3 tamanhos); controles iguais ao original (único "diverge": campo de Ferramentas renomeado). Não testado: telas internas do Diário (editor de sessão) e do mapa individual, que mantêm o código original.
+
+## 05H (Crônicas, Contratos, Facções, Habitantes, Adversários, Bestiário)
+- Só apresentação (CSS por rota, sem mudar lógica): acento por categoria (habitantes dourado, adversários brasa, bestiário verde, facções roxo, contratos pergaminho), cartões com borda de categoria e retrato maior, contratos como papéis do quadro, crônicas com texto em fonte narrativa.
+- Verificado: sem rolagem horizontal; controles iguais ao original (único "diverge": campo de Ferramentas renomeado).

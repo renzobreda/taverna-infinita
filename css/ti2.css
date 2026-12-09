@@ -413,3 +413,27 @@ body[data-route=biblioteca] .t th{position:sticky;top:60px;z-index:2;background:
 body[data-route=biblioteca] .t tr:nth-child(even) td{background:rgba(255,255,255,.025)}
 body[data-route=biblioteca] .t td:first-child{font-family:var(--f-nar);font-size:1.05rem;color:var(--ivory)}
 @media (max-width:700px){.chron,.atlas-grid{grid-template-columns:minmax(0,1fr)}.sess-n{width:64px}.sess-n b{font-size:2rem}}
+
+/* ===== 05H — Crônicas, Contratos, Facções, Habitantes, Adversários, Bestiário (só apresentação) ===== */
+body[data-route=habitantes]{--amb:#d9a34f;--cat:#d9a34f}
+body[data-route=adversarios]{--amb:var(--ember);--cat:#d8643a}
+body[data-route=bestiario]{--amb:#7fb36a;--cat:#7fb36a}
+body[data-route=contratos]{--amb:#d9c49c;--cat:#d9c49c}
+body[data-route=faccoes]{--amb:#b57ad9;--cat:#b57ad9}
+body[data-route=habitantes] .cards,body[data-route=adversarios] .cards,body[data-route=bestiario] .cards,body[data-route=faccoes] .cards,body[data-route=contratos] .cards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+body[data-route=habitantes] .ccard,body[data-route=adversarios] .ccard,body[data-route=bestiario] .ccard{border-top:3px solid var(--cat)}
+body[data-route=habitantes] .ccard .portrait,body[data-route=adversarios] .ccard .portrait,body[data-route=bestiario] .ccard .portrait{width:68px;height:82px}
+body[data-route=adversarios] .ccard,body[data-route=bestiario] .ccard{box-shadow:0 18px 34px -20px #000,0 0 26px -14px var(--cat)}
+/* contratos como papéis do quadro */
+body[data-route=contratos] .panel,body[data-route=contratos] .ccard{background:linear-gradient(180deg,rgba(230,213,181,.12),rgba(30,22,15,.96) 40%),var(--leather);border-top:3px solid var(--cat)}
+body[data-route=contratos] li{padding:.25rem 0}
+body[data-route=contratos] input[type=checkbox]{accent-color:var(--amber)}
+body[data-route=contratos] .panel>h3:first-child,body[data-route=contratos] .ccard h3{font-size:1.25rem;color:var(--ivory)}
+/* crônicas como entradas de enciclopédia */
+body[data-route=cronicas] .panel{border-left:3px solid var(--line-2)}
+body[data-route=cronicas] .panel>h3:first-child,body[data-route=cronicas] .panel h3{font-size:1.3rem;color:var(--ivory)}
+body[data-route=cronicas] .panel p{font-family:var(--f-nar);font-size:1.05rem;line-height:1.55}
+body[data-route=cronicas] .panel p.src,body[data-route=cronicas] .panel p.muted,body[data-route=cronicas] .panel small{font-family:var(--f-body);font-size:.8rem}
+body[data-route=cronicas] .badge{margin-right:.2rem}
+body[data-route=faccoes] .panel{border-top:3px solid var(--cat)}
+body[data-route=faccoes] .panel h3{font-size:1.3rem;color:var(--ivory)}
