@@ -9,9 +9,9 @@
     if (args[0]) return editor(args[0]);
     const list = db.all('session', c.id).filter(s => gm || s.visibility !== 'mestre').sort((a, b) => (b.number || 0) - (a.number || 0));
     return h('div.stack', pageHead('Diário de Sessões', 'Preparar → jogar → registrar → revisar. Registros de sessão geram candidatos ao cânone, nunca fatos automáticos.', gm ? [h('button.btn.primary', { onclick: newSession }, icon('plus'), 'Nova sessão')] : []),
-      list.length ? h('div.cards', list.map(s => h('article.ccard', h('div.row.between', h('a.nm', { href: '#/diario/' + s.id }, s.title), badge(s.status, s.status === 'em andamento' ? 'ok' : s.status === 'concluída' ? 'pub' : '')),
+      list.length ? h('div.chron', list.map(s => h('article.ccard.sess.st-' + String(s.status || '').normalize('NFD').replace(/[^\w]+/g, '-'), h('div.sess-n', h('span.eyebrow', 'Sessão'), h('b.fr', String(s.number != null ? s.number : '·'))), h('div.sess-b', h('div.row.between', h('a.nm', { href: '#/diario/' + s.id }, s.title), badge(s.status, s.status === 'em andamento' ? 'ok' : s.status === 'concluída' ? 'pub' : '')),
         h('div.meta', `Data real: ${s.realDate || '—'} · Mundo: ${s.worldDate || '—'}`), h('small', `${(s.scenes || []).length} cenas · ${(s.notes || []).length} notas`),
-        gm && s.status !== 'concluída' ? h('button.btn.sm', { onclick: () => startSession(s.id) }, s.status === 'em andamento' ? 'Ir para a mesa' : 'Iniciar') : null))) : TI.ui.emptyState('Nenhuma sessão', 'Prepare a primeira sessão.'));
+        gm && s.status !== 'concluída' ? h('button.btn.sm', { onclick: () => startSession(s.id) }, s.status === 'em andamento' ? 'Ir para a mesa' : 'Iniciar') : null)))) : TI.ui.emptyState('Nenhuma sessão', 'Prepare a primeira sessão.'));
   } });
 
   async function newSession() {

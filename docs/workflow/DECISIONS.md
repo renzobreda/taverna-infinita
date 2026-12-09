@@ -67,3 +67,7 @@ Regras GURPS (críticos, alcance, condições) a validar; Lighthouse/Core Web Vi
 ## Pacote visual preliminar (ASSETS.zip) — integração parcial
 - O pacote é de recortes de um painel de conceito (retratos ~110×138, fundos ~370×136, ícones ~46 px, sem transparência), não arte final. Integrados só os 8 retratos (recorte de 6 px nas bordas) em assets/art/portraits, como padrão APENAS para personagens da demonstração (nomes "(DEMO)" e Lobo Cinzento); upload do usuário continua tendo prioridade e demais personagens usam o busto gerado.
 - Não integrados (resolução baixa ou sem transparência): fundos, painéis, texturas (não verificadas como seamless), ícones raster, dados, selos, tiles, objetos, molduras SVG. Referências de layout (references/) não publicadas no site.
+
+## 05G (Diário, Biblioteca e Atlas recompostos)
+- Diário: cartões de sessão com número em destaque e estado (em andamento com brilho). Atlas: mapas raiz como blocos com ícone, selos e submapas. Biblioteca: tabela com cabeçalho fixo, linhas alternadas e regra em fonte narrativa (mesmos dados e filtros).
+- Verificado: sem rolagem horizontal (18+13 rotas × 3 tamanhos); controles iguais ao original (único "diverge": campo de Ferramentas renomeado). Não testado: telas internas do Diário (editor de sessão) e do mapa individual, que mantêm o código original.

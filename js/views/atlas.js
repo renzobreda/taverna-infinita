@@ -198,7 +198,7 @@
     const roots = maps.filter(m => !m.parentId);
     const tree = (list, depth) => h('ul.log', list.map(m => h('li', { style: { marginLeft: depth * 16 + 'px' } }, h('a', { href: '#/atlas/' + m.id }, m.name), ' ', badge(m.kind), m.visibility === 'mestre' ? TI.ui.visBadge('mestre') : null, m.publicImage ? badge('visão pública pronta', 'ok') : null, tree(maps.filter(x => x.parentId === m.id), depth + 1))));
     return h('div.stack', pageHead(gm ? 'Atlas' : 'Atlas Revelado', 'Mapas do mundo, regiões, cidades, dungeons e andares. Imagens ficam neste navegador; nada é carregado da internet.', gm ? [h('button.btn.primary', { onclick: () => newMap(null) }, icon('plus'), 'Novo mapa')] : []),
-      maps.length ? h('div.panel', tree(roots, 0)) : TI.ui.emptyState('Nenhum mapa', 'Envie a imagem de um mapa (PNG, JPG, WebP).', gm ? h('button.btn.primary', { onclick: () => newMap(null) }, 'Novo mapa') : null));
+      maps.length ? h('div.atlas-grid', roots.map(m => { const kids = maps.filter(x => x.parentId === m.id); return h('article.panel.maptile', h('div.maptile-h', h('span.ico', icon('map')), h('div', h('a.nm', { href: '#/atlas/' + m.id }, m.name), h('div', badge(m.kind), ' ', m.visibility === 'mestre' ? TI.ui.visBadge('mestre') : null, m.publicImage ? badge('visão pública pronta', 'ok') : null))), kids.length ? h('small.muted', kids.length + (kids.length === 1 ? ' submapa' : ' submapas')) : null, kids.length ? tree(kids, 0) : null); })) : TI.ui.emptyState('Nenhum mapa', 'Envie a imagem de um mapa (PNG, JPG, WebP).', gm ? h('button.btn.primary', { onclick: () => newMap(null) }, 'Novo mapa') : null));
   } });
 
   async function uploadImage(m) {

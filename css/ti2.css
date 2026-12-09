@@ -392,3 +392,24 @@ body[data-route=forja] .tabs button[aria-selected=true]{color:var(--gold);backgr
 .invrow .ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(0,0,0,.4);border:1px solid var(--line-2);color:var(--brass)}
 .invrow b{display:block;color:var(--ivory)}.invrow small{color:var(--muted)}.invrow .kg{color:var(--muted);font-size:.85rem}
 img.portrait[src^="assets/art/"]{object-fit:cover;object-position:50% 25%;image-rendering:auto}
+
+/* ===== 05G — Diário, Biblioteca, Atlas ===== */
+.chron{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.ccard.sess{flex-direction:row;gap:1rem;align-items:stretch;padding:0;overflow:hidden}
+.sess-n{flex:none;width:84px;display:grid;place-content:center;justify-items:center;gap:2px;background:linear-gradient(180deg,rgba(227,168,80,.18),rgba(0,0,0,.25));border-right:1px solid var(--line-2)}
+.sess-n b{font-size:2.6rem;line-height:1;color:var(--gold)}.sess-n .eyebrow{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sess-b{flex:1;min-width:0;padding:.8rem .9rem .8rem 0;display:flex;flex-direction:column;gap:.45rem;justify-content:center}
+.ccard.sess .nm{font-size:1.15rem;display:inline;min-height:0}
+.ccard.sess.st-em-andamento{border-color:var(--ok);box-shadow:0 0 24px -8px var(--ok),var(--sh-2)}
+.ccard.sess.st-conclu-da .sess-n b{color:var(--muted)}
+.atlas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.maptile{display:grid;gap:.6rem;align-content:start}
+.maptile-h{display:flex;gap:.8rem;align-items:center}
+.maptile .ico{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;flex:none;background:radial-gradient(circle,#3a2a14,#150f09);border:1px solid var(--brass);color:var(--gold)}
+.maptile .ico .ic{width:26px;height:26px}.maptile .nm{font:600 1.2rem var(--f-title);color:var(--ivory)}
+.maptile .log{margin:0}
+body[data-route=biblioteca] .t{border-collapse:separate;border-spacing:0}
+body[data-route=biblioteca] .t th{position:sticky;top:60px;z-index:2;background:#1b140f}
+body[data-route=biblioteca] .t tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+body[data-route=biblioteca] .t td:first-child{font-family:var(--f-nar);font-size:1.05rem;color:var(--ivory)}
+@media (max-width:700px){.chron,.atlas-grid{grid-template-columns:minmax(0,1fr)}.sess-n{width:64px}.sess-n b{font-size:2rem}}
