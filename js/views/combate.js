@@ -89,7 +89,7 @@
       h('span.grow'),
       gm && e.status === 'preparando' ? h('button.btn.primary', { onclick: start, disabled: !e.participants.length }, 'Iniciar') : null,
       gm && e.status === 'ativo' ? [h('button.btn', { onclick: () => mutate('Inspecionar anterior', (x) => { const i = x.viewIndex != null ? x.viewIndex : x.turnIndex; x.viewIndex = (i - 1 + x.order.length) % x.order.length; }), title: 'Anterior: só navega/inspeciona; não desfaz' }, '◀ Anterior'),
-        h('button.btn.primary', { onclick: () => nextTurn(false), title: 'Próximo turno (N)' }, 'Próximo ▶'), h('button.btn', { onclick: () => mutate('Pausar combate', x => { x.status = 'pausado'; }) }, 'Pausar')] : null,
+        opts.compact ? h('button.btn.primary', { onclick: () => nextTurn(false), title: 'Próximo turno (N)' }, 'Próximo ▶') : null, h('button.btn', { onclick: () => mutate('Pausar combate', x => { x.status = 'pausado'; }) }, 'Pausar')] : null,
       gm && e.status === 'pausado' ? h('button.btn.primary', { onclick: () => mutate('Retomar combate', x => { x.status = 'ativo'; }) }, 'Retomar') : null,
       gm ? h('button.btn', { onclick: addParticipantDialog }, icon('plus'), 'Participante/reforço') : null,
       gm && e.status !== 'finalizado' ? h('button.btn.danger', { onclick: () => finish(e) }, 'Finalizar') : null);
@@ -105,6 +105,18 @@
         gm && e.status === 'ativo' ? h('span.reord', h('button.btn-icon', { 'aria-label': 'Subir ' + p.name, onclick: (ev) => { ev.stopPropagation(); reorder(id, -1); } }, '▴'), h('button.btn-icon', { 'aria-label': 'Descer ' + p.name, onclick: (ev) => { ev.stopPropagation(); reorder(id, 1); } }, '▾')) : h('span'));
     }));
 
+    /* Faixa de turnos: retratos na ordem de ação; tocar em um retrato inspeciona o participante (mesma ação da lista). */
+    const ribbon = h('div.tribbon', { role: 'group', 'aria-label': 'Ordem de turnos' },
+      h('div.rnd', h('span.eyebrow', 'Volta'), h('b.fr', String(e.round || 0))),
+      h('div.rlist', orderIds.map((id, i) => {
+        const p = e.participants.find(x => x.id === id); if (!p || (!gm && p.hidden)) return null; const L = live(e, p), act = id === curId && e.status === 'ativo';
+        const known = gm || p.showHP, pct = L.hpMax ? Math.max(0, Math.min(100, Math.round(100 * L.hp / L.hpMax))) : 0;
+        return h('button.rib.' + (p.side === 'aliado' ? 'ally' : p.side === 'hostil' ? 'foe' : 'neutral') + (act ? '.act' : '') + (sel && sel.id === id ? '.sel' : '') + (active(p) ? '' : '.out'),
+          { type: 'button', 'aria-label': `${p.alias || p.name}${act ? ' (turno atual)' : ''}, posição ${i + 1}`, onclick: () => { TI.views._selPart = id; TI.views.render(); } },
+          TI.views.portraitEl(L.a.portrait, 'portrait', L.a.name, L.a.category), h('span.rn', (p.alias || p.name).replace(/\(.*?\)/g, '').trim().split(' ')[0]),
+          known ? h('span.rh' + (L.hp <= 0 ? '.neg' : L.hp < L.hpMax / 3 ? '.low' : ''), h('i', { style: { width: pct + '%' } })) : null);
+      })),
+      gm && e.status === 'ativo' ? h('button.btn.primary.rnext', { onclick: () => nextTurn(false), title: 'Próximo turno (N)' }, 'Próximo turno ', icon('hourglass')) : null);
     const selPanel = sel ? (() => { const L = live(e, sel); return h('div.stack',
       TI.views.actorCard(L.a, { encounterId: e.id, participant: sel, compact: true, onOpen: () => go(TI.views.routeFor(L.a) + '/' + L.a.id),
         extra: gm ? h('button.btn.sm', { onclick: () => partMenu(e, sel) }, 'Mais…') : null }),
@@ -114,8 +126,8 @@
     const logs = db.all('logentry', c.id).filter(l => gm || l.visibility !== 'mestre').sort((a, b) => a.at < b.at ? 1 : -1).slice(0, 40);
     const logPanel = h('div.panel', h('h4', 'Registro'), h('ul.log', logs.map(l => h('li.' + (l.kind === 'publico' ? 'pub' : l.kind === 'mestre' ? 'gm' : ''), h('time', new Date(l.at).toLocaleTimeString('pt-BR')), l.text))));
     if (opts.compact) return h('div.stack', bar, h('div.panel', list), selPanel);
-    if (opts.inMesa) return h('div.stack', bar, gm ? htPanel(e) : null, h('div.mesa-combat', h('div.stack', h('div.panel', h('h4', 'Ordem de ação'), list), gm ? (sel ? maneuverPanel(e, sel) : null) : null), h('div.stack', gm && e.status === 'ativo' ? resolver(e, sel || cur) : null)));
-    return h('div.stack', bar, h('div.mesa', h('div.col-scroll', h('div.panel', h('h4', 'Ordem de ação'), list, e.status === 'preparando' ? h('p.src', 'Ordem prevista: Velocidade Básica, desempate DX, depois sorteio. ' + R.ref('cmb.order')) : null)), h('div', center), h('div.col-scroll.ctx', selPanel, logPanel)));
+    if (opts.inMesa) return h('div.stack', bar, e.order.length ? ribbon : null, gm ? htPanel(e) : null, h('div.mesa-combat', h('div.stack', h('div.panel', h('h4', 'Ordem de ação'), list), gm ? (sel ? maneuverPanel(e, sel) : null) : null), h('div.stack', gm && e.status === 'ativo' ? resolver(e, sel || cur) : null)));
+    return h('div.stack', bar, orderIds.length ? ribbon : null, h('div.mesa.mesa-hero', h('div.col-scroll.hero', selPanel), h('div', center), h('div.col-scroll.ctx', h('div.panel', h('h4', 'Ordem de ação'), list, e.status === 'preparando' ? h('p.src', 'Ordem prevista: Velocidade Básica, desempate DX, depois sorteio. ' + R.ref('cmb.order')) : null), logPanel)));
   }
 
   /** Testes de HT pendentes: o mestre rola (ou insere dados físicos) e confirma o efeito; nada é aplicado sem clique. */

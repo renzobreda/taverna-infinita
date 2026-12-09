@@ -43,3 +43,8 @@ Regras GURPS (críticos, alcance, condições) a validar; Lighthouse/Core Web Vi
 - Implementado: atalhos inferiores no celular/tablet, diálogos em folha inferior com foco preso, menu lateral recolhível (persistente), "Pular para o conteúdo", áreas seguras, 16 px em campos de toque, ajustes horizontais.
 - Paridade: nenhum controle do original removido; 2 controles novos globais + atalhos inferiores no celular. Relatório: design-system/responsividade.html.
 - Não implementado: painéis redimensionáveis por arraste; gestos. Pendente: dispositivo físico, teclado virtual real, leitor de tela, zoom 200%, Lighthouse, contraste medido em telas reais; ~320 alvos < 44 px (≥ 24 px) no toque.
+
+## 05C (referência visual do responsável; em andamento)
+- Feedback: 05B parecia a versão anterior (repintura). Referência enviada: arte pintada (retratos, cenários, molduras, ícones, dados) + composição de combate com faixa de turnos, herói, ações, dados e mapa hex.
+- Decisão do responsável: "arte primeiro e recomposição". Kit de arte: design-system/kit-de-arte.html. Recomposição estrutural sobre o produto completo: combate com faixa de turnos (retratos, PV, turno atual, Próximo turno) e painel de herói à esquerda; demais telas na sequência.
+- Não copiar da referência: "Nv." (GURPS não tem níveis), regras como "-2 em testes e defesas" (validar), mapa hex (roadmap/MVP). Arte final depende de assets gerados pelo responsável; integração mantém upload de retrato e retrato gerado como reserva.
