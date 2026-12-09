@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Interior da Taverna Infinita à noite: arcos de pedra, lareira acesa, estantes, mapa na parede e mesa longa com velas">
+  <defs>
+    <radialGradient id="fire" cx=".72" cy=".62" r=".55"><stop offset="0" stop-color="#ffb24d" stop-opacity=".75"/><stop offset=".35" stop-color="#a5521e" stop-opacity=".45"/><stop offset="1" stop-color="#0c0907" stop-opacity="0"/></radialGradient>
+    <radialGradient id="candle" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffb24d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1310"/><stop offset=".6" stop-color="#2a1e16"/><stop offset="1" stop-color="#1b140f"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a22"/><stop offset="1" stop-color="#24170e"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1d13"/><stop offset="1" stop-color="#0d0907"/></linearGradient>
+    <linearGradient id="vign" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a0806" stop-opacity=".92"/><stop offset=".42" stop-color="#0a0806" stop-opacity=".35"/><stop offset=".7" stop-color="#0a0806" stop-opacity="0"/><stop offset="1" stop-color="#0a0806" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="parch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cdb487"/><stop offset="1" stop-color="#8a7350"/></linearGradient>
+    <pattern id="stones" width="160" height="90" patternUnits="userSpaceOnUse"><rect width="160" height="90" fill="#231a14"/><path d="M0 45h160M80 0v45M40 45v45M120 45v45" stroke="#120d0a" stroke-width="5"/><path d="M6 6h68v33H6zM86 6h68v33H86zM46 51h68v33H46z" fill="#2c211a" opacity=".55"/></pattern>
+    <pattern id="planks" width="220" height="40" patternUnits="userSpaceOnUse"><rect width="220" height="40" fill="url(#wood)"/><path d="M0 39h220M110 0v40" stroke="#160e08" stroke-width="3"/><path d="M10 14c40-4 80 4 120-2" stroke="#6e4a2c" stroke-width="1" opacity=".5" fill="none"/></pattern>
+    <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .08 0 0 0 0 .05 0 0 0 0 .03 0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <!-- parede de pedra -->
+  <rect width="1920" height="1080" fill="url(#stones)"/>
+  <rect width="1920" height="1080" fill="url(#wall)" opacity=".55"/>
+  <!-- vigas do teto -->
+  <g fill="#170f0a"><rect y="0" width="1920" height="70"/><rect x="0" y="70" width="1920" height="18" fill="#3a2516"/></g>
+  <g fill="#24170e"><path d="M120 88l-40 140h30l50-140zM700 88l-10 120h26l14-120zM1240 88l10 120h26l-6-120zM1800 88l40 140h-30l-50-140z"/></g>
+  <!-- arcos ao fundo (portas entre mundos) -->
+  <g>
+    <path d="M300 760V420a150 150 0 0 1 300 0v340z" fill="#0b0807"/>
+    <path d="M300 760V420a150 150 0 0 1 300 0v340" fill="none" stroke="#6b4b2c" stroke-width="16"/>
+    <path d="M330 760V425a120 120 0 0 1 240 0v335z" fill="#162530" opacity=".55"/>
+    <g fill="#e8f0ff" opacity=".5"><circle cx="400" cy="420" r="2"/><circle cx="470" cy="380" r="1.5"/><circle cx="520" cy="470" r="2"/><circle cx="380" cy="520" r="1.4"/><circle cx="450" cy="560" r="1.8"/></g>
+    <path d="M760 760V470a110 110 0 0 1 220 0v290z" fill="#0b0807"/>
+    <path d="M760 760V470a110 110 0 0 1 220 0v290" fill="none" stroke="#5c3f25" stroke-width="12"/>
+    <path d="M785 760V474a85 85 0 0 1 170 0v286z" fill="#2a1c30" opacity=".45"/>
+  </g>
+  <!-- estante com garrafas e livros -->
+  <g transform="translate(1010 330)">
+    <rect width="330" height="430" fill="#1d130c" stroke="#4a301b" stroke-width="10"/>
+    <g fill="#4a301b"><rect y="100" width="330" height="10"/><rect y="210" width="330" height="10"/><rect y="320" width="330" height="10"/></g>
+    <g><rect x="20" y="40" width="22" height="60" rx="6" fill="#3d5a3a"/><rect x="50" y="30" width="18" height="70" rx="6" fill="#5b2a26"/><rect x="76" y="50" width="26" height="50" rx="8" fill="#6b5a2a"/><rect x="120" y="44" width="20" height="56" rx="5" fill="#2f4250"/><rect x="200" y="35" width="24" height="65" rx="6" fill="#4a3a5a"/><rect x="240" y="55" width="40" height="45" rx="18" fill="#7a5a2a"/></g>
+    <g><rect x="16" y="140" width="20" height="70" fill="#743d3b"/><rect x="38" y="150" width="16" height="60" fill="#586548"/><rect x="56" y="135" width="24" height="75" fill="#3c2c1e"/><rect x="82" y="148" width="18" height="62" fill="#52646d"/><rect x="102" y="140" width="22" height="70" fill="#8a6a3a"/><path d="M130 210l30-62 14 6-30 62z" fill="#5b3f2a"/><rect x="190" y="150" width="120" height="60" fill="#2a1e15"/></g>
+    <g><circle cx="60" cy="290" r="24" fill="#3a2a1a"/><rect x="110" y="250" width="70" height="60" fill="#3b2b1c" stroke="#7a5a2a" stroke-width="3"/><rect x="210" y="262" width="22" height="48" rx="6" fill="#5b2a26"/><rect x="242" y="268" width="22" height="42" rx="6" fill="#3d5a3a"/></g>
+    <g fill="#24180f"><rect x="20" y="350" width="290" height="60"/></g>
+  </g>
+  <!-- mapa pregado na parede -->
+  <g transform="translate(1390 300) rotate(2)">
+    <path d="M0 0h280v190H0z" fill="url(#parch)"/>
+    <path d="M0 0h280v190H0z" fill="none" stroke="#5b4426" stroke-width="3"/>
+    <g fill="none" stroke="#5a4227" stroke-width="2" opacity=".8"><path d="M30 120c30-40 60-10 80-40s60-20 70 10 50 30 70 0"/><path d="M60 40c20 10 30 0 50 10M150 150c20-10 40 0 60-10"/><circle cx="190" cy="85" r="10"/><path d="M190 75v20M180 85h20"/></g>
+    <path d="M40 160l12-14 12 14z M210 50l10-12 10 12z" fill="#5a4227" opacity=".7"/>
+    <circle cx="10" cy="10" r="4" fill="#3b2a1a"/><circle cx="270" cy="10" r="4" fill="#3b2a1a"/>
+  </g>
+  <!-- lareira -->
+  <g transform="translate(1440 560)">
+    <path d="M-20 0h420v40H-20z" fill="#3a2a1e"/>
+    <path d="M0 40h380v420H0z" fill="#2a1f17"/>
+    <path d="M60 460V180a130 120 0 0 1 260 0v280z" fill="#0d0806"/>
+    <g filter="url(#blur2)"><path d="M120 460c0-60 30-80 40-140 20 40 30 60 30 90 10-30 20-50 20-80 30 50 50 80 50 130z" fill="#e96a1f"/><path d="M150 460c0-40 20-60 30-100 14 30 20 50 18 70 10-20 16-30 16-50 20 40 30 50 30 80z" fill="#ffc35a"/><path d="M175 460c0-24 10-36 16-60 10 20 14 30 12 44 6-10 10-16 10-26 10 20 16 30 16 42z" fill="#fff0bd"/></g>
+    <g fill="#3b2414"><rect x="110" y="450" width="160" height="16" rx="8" transform="rotate(-6 190 458)"/><rect x="120" y="448" width="150" height="14" rx="7" transform="rotate(8 190 455)"/></g>
+  </g>
+  <!-- brilho da lareira -->
+  <rect width="1920" height="1080" fill="url(#fire)"/>
+  <!-- piso -->
+  <path d="M0 760h1920v320H0z" fill="url(#floor)"/>
+  <g stroke="#120c08" stroke-width="3" opacity=".7"><path d="M0 820h1920M0 900h1920M0 1000h1920"/><path d="M300 760l-120 320M700 760l-60 320M1100 760l40 320M1500 760l120 320"/></g>
+  <!-- mesa longa em primeiro plano -->
+  <g>
+    <path d="M220 880h1500l80 60H140z" fill="#4a2e19"/>
+    <path d="M140 940h1660v34H140z" fill="#2b1a0e"/>
+    <path d="M220 880h1500l80 60H140z" fill="url(#planks)" opacity=".55"/>
+    <g fill="#1c1209"><rect x="230" y="974" width="40" height="106"/><rect x="1670" y="974" width="40" height="106"/></g>
+    <!-- pergaminho e dados sobre a mesa -->
+    <path d="M760 902l210-8 10 32-214 10z" fill="#d9c49c" opacity=".9"/>
+    <g transform="translate(1040 905)"><path d="M0-14l14 7-14 7-14-7z" fill="#efe3c6"/><path d="M-14-7L0 0v14l-14-7z" fill="#cdb487"/><path d="M14-7L0 0v14l14-7z" fill="#a98d5c"/><circle cy="-7" r="2" fill="#743d3b"/></g>
+    <g transform="translate(1080 912)"><path d="M0-12l12 6-12 6-12-6z" fill="#efe3c6"/><path d="M-12-6L0 0v12l-12-6z" fill="#cdb487"/><path d="M12-6L0 0v12l12-6z" fill="#a98d5c"/></g>
+    <!-- canecas -->
+    <g transform="translate(520 880)"><rect x="-22" y="-50" width="44" height="52" rx="4" fill="#5b3b22"/><path d="M22-38c16 0 16 26 0 26" fill="none" stroke="#3b2414" stroke-width="6"/><path d="M-22-38h44M-22-10h44" stroke="#b58a48" stroke-width="3"/></g>
+    <g transform="translate(1380 884)"><rect x="-20" y="-46" width="40" height="48" rx="4" fill="#4b301c"/><path d="M-20-34h40M-20-8h40" stroke="#9e7840" stroke-width="3"/></g>
+  </g>
+  <!-- velas (classe para tremulação CSS) -->
+  <g class="candles">
+    <g transform="translate(640 880)"><rect x="-9" y="-60" width="18" height="60" fill="#efe3c6"/><path d="M0-78c-6 8-6 14 0 18 6-4 6-10 0-18z" fill="#ffd27a"/><circle cy="-70" r="80" fill="url(#candle)"/></g>
+    <g transform="translate(900 884)"><rect x="-8" y="-44" width="16" height="44" fill="#e6d5b5"/><path d="M0-60c-5 7-5 12 0 16 5-4 5-9 0-16z" fill="#ffd27a"/><circle cy="-54" r="70" fill="url(#candle)"/></g>
+    <g transform="translate(1230 880)"><rect x="-10" y="-70" width="20" height="70" fill="#efe3c6"/><path d="M0-88c-6 8-6 14 0 18 6-4 6-10 0-18z" fill="#ffd27a"/><circle cy="-80" r="90" fill="url(#candle)"/></g>
+  </g>
+  <!-- candelabro pendente -->
+  <g transform="translate(960 88)" fill="none" stroke="#3b2a1a" stroke-width="4"><path d="M0 0v120M-140 150h280M-140 150c0-30 140-30 140-30s140 0 140 30"/>
+    <g fill="#ffd27a" stroke="none"><path d="M-140 128c-5 7-5 12 0 16 5-4 5-9 0-16zM0 98c-5 7-5 12 0 16 5-4 5-9 0-16zM140 128c-5 7-5 12 0 16 5-4 5-9 0-16z"/></g>
+    <g stroke="none"><circle cx="-140" cy="136" r="70" fill="url(#candle)"/><circle cy="106" r="70" fill="url(#candle)"/><circle cx="140" cy="136" r="70" fill="url(#candle)"/></g>
+  </g>
+  <!-- vinheta (área de texto à esquerda) -->
+  <rect width="1920" height="1080" fill="url(#vign)"/>
+  <rect width="1920" height="1080" filter="url(#noise)" opacity=".8"/>
+</svg>
