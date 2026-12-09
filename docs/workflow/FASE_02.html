@@ -1,0 +1,141 @@
+<title>Taverna Infinita Fase 02</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Relatório de benchmark e pesquisa da Fase 02 da Taverna Infinita 2.0, plataforma de RPG GURPS 4e. Compara produtos de referência, interatividade, tecnologias, backlog e três direções visuais. Leitura em celular.">
+<style>
+/* Layout: coluna única de leitura, tabelas rolam em contêiner próprio. Escuro primeiro (tema da taverna). */
+:root{--bg:#14100d;--panel:#1d1712;--line:#3a2e22;--fg:#eadfce;--mut:#a8977f;--gold:#d4a24c;--ok:#8fb573;--warn:#e0a24a;--bad:#d06a5a;color-scheme:dark;--serif:Cormorant Garamond,Georgia,serif;--sans:Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6efe2;--panel:#fffaf0;--line:#d9c8a8;--fg:#2a2118;--mut:#6f5f49;--gold:#8a5a12;--ok:#3f6b2a;--warn:#8a5a12;--bad:#a3402f;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6efe2;--panel:#fffaf0;--line:#d9c8a8;--fg:#2a2118;--mut:#6f5f49;--gold:#8a5a12;--ok:#3f6b2a;--warn:#8a5a12;--bad:#a3402f;color-scheme:light}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans);padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:860px;margin:0 auto}
+h1{font:600 2.2rem/1.1 var(--serif);color:var(--gold);margin:0 0 6px;text-wrap:balance}
+h2{font:600 1.55rem/1.2 var(--serif);color:var(--gold);margin:42px 0 10px;padding-top:14px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font:600 1rem/1.3 var(--sans);margin:22px 0 6px}
+p,li{max-width:68ch} a{color:var(--gold)} small,.mut{color:var(--mut)}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:1px 8px;border:1px solid var(--line);border-radius:99px;color:var(--mut)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:14px 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.86rem}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);background:var(--panel)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0;font-size:.85rem}
+.dirs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.dirs>div{min-width:0}
+.sw{display:flex;height:22px;border-radius:4px;overflow:hidden;margin:8px 0}.sw i{flex:1}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+<main>
+<h1>Taverna Infinita 2.0 — Fase 02</h1>
+<p class="mut">Benchmark e pesquisa · 09/12/2026 · só leitura: nenhum código, produção ou banco foi alterado.</p>
+<nav class="toc" aria-label="Seções"><a href="#s0">Honestidade</a><a href="#s1">Auditoria complementar</a><a href="#s2">Benchmark</a><a href="#s3">Visual</a><a href="#s4">Interatividade</a><a href="#s5">Tecnologia</a><a href="#s6">Backlog</a><a href="#s7">3 direções</a><a href="#s8">Riscos</a></nav>
+
+<h2 id="s0">0. O que foi e não foi verificado</h2>
+<div class="box"><p><b class="warn">Limitação importante.</b> Este ambiente só alcança os sites por buscas web. Abrir diretamente as páginas dos produtos (Linear, D&amp;D Beyond, Foundry, Demiplane etc.) e de documentação (motion.dev, MDN, bundlephobia) foi bloqueado pela rede.</p>
+<ul><li><b>[V]</b> = o link apareceu em resultado de busca real, mas a página não foi aberta por mim.</li><li><b>[C]</b> = conhecimento prévio, não verificado agora.</li><li><b>Capturas de tela das referências: não foram feitas.</b> Não consegui capturar sites externos nem encontrei URLs de imagens oficiais verificáveis. Para obtê-las, é preciso liberar esses domínios na rede da sessão (Fase 03 pode tratar isso com moodboards seus ou meus).</li><li>Consulta ao Skills Hub: só encontrei, nas minhas skills, o <i>artifact-emulator</i> e o guia de design de artefatos. <i>frontend-design</i>, <i>web-design-guidelines</i>, <i>motion-design</i> e <i>canvas-design</i> não estão disponíveis aqui, então não foram usadas. Informe onde está o Hub se quiser que eu as leia.</li><li>Foram usados 3 subagentes de pesquisa (visual, interatividade, tecnologia) e eu conferi por busca os pontos tecnológicos críticos.</li></ul></div>
+
+<h2 id="s1">1. Auditoria complementar (fecha a Fase 01)</h2>
+<h3>Modo Jogador (campanha DEMO, 13 rotas × 3 tamanhos)</h3>
+<ul><li>0 erros de console; todas as rotas com título h1; carga local 140–160 ms.</li><li>Vazamento horizontal no celular: só o Grimório. ~400 alvos de toque abaixo de 44 px. 2 controles sem nome acessível (rota Ferramentas).</li><li>O Jogador tem 13 destinos de menu, contra 18 do Mestre.</li></ul>
+<h3>Ausência de backend na v2: é isolamento, não perda</h3>
+<div class="box"><p>Confirmado por comparação de arquivos: entre a produção Online e a v2, <b>a única diferença de código é <code>js/online/config.js</code></b>, que na v2 está sem URL e sem chave (mais <code>robots.txt</code> e <code>vercel.json</code> da v2, e o <code>draco-stats.json</code> que só existe na produção). <code>sync.js</code>, <code>view.js</code> e todas as telas são idênticos byte a byte. Logo, nenhuma funcionalidade foi removida: a sincronização, a Mesa Online e os papéis continuam no código e voltam a funcionar quando a v2 receber um Supabase próprio, vazio e isolado. A Online original segue intacta e com o banco real.</p></div>
+<p class="mut">Pendência: criar o Supabase de teste (você cria o projeto; eu replico o esquema com dados sintéticos).</p>
+
+<h2 id="s2">2. Benchmark de produtos</h2>
+<div class="tw"><table><thead><tr><th>Produto</th><th>Pontos fortes</th><th>Fraquezas</th><th>Aplicar / evitar</th></tr></thead><tbody>
+<tr><td><b>Baldur's Gate 3</b><br><a href="https://www.gfinityesports.com/article/why-baldurs-gate-3s-inventory-needs-a-simpler-system">crítica de inventário [V]</a></td><td>Barra de ações com atalhos, tooltips ricos, estado de ações legível [C]</td><td>Inventário pesado, pouca busca e má visibilidade do equipamento de companheiros [V]</td><td>Aplicar: tooltips com modificadores, barra rápida do jogador. Evitar: inventário em grade densa.</td></tr>
+<tr><td><b>Diablo IV</b><br><a href="https://news.blizzard.com/article/23308274/iv2020-2">arte sombria [V]</a> · <a href="https://www.wowhead.com/diablo-4/fr/news/blizzard-announces-diablo-iv-in-game-font-change-332477">troca de fonte [V]</a></td><td>Estética sombria e realista; fonte trocada para melhorar legibilidade [V]</td><td>Hierarquia irregular nas abas [V], inventário tipo Tetris</td><td>Aplicar: serifa só em títulos, contraste alto. Evitar: saturação e grade.</td></tr>
+<tr><td><b>Foundry VTT</b><br><a href="https://foundryvtt.com">site [C]</a></td><td>Janelas de ficha redimensionáveis, abas laterais, sistema de módulos [C]. Existe módulo GURPS (<a href="https://github.com/DrOgres/sjgurps4e">sjgurps4e [V]</a>)</td><td>Mobile pouco usável [V: <a href="https://paizo.com/threads/rzs43r45">fórum</a>]; janelas flutuantes poluem telas pequenas [C]</td><td>Aplicar: mestre-detalhe no desktop. Evitar: janelas flutuantes no celular.</td></tr>
+<tr><td><b>Roll20</b></td><td>Rolagem integrada ao chat [C]</td><td>Interface datada; críticos do GURPS exigem script [V: <a href="https://app.roll20.net/forum/permalink/3308693">fórum</a>]</td><td>Aplicar: log de rolagens persistente. Evitar: densidade desordenada.</td></tr>
+<tr><td><b>D&amp;D Beyond</b></td><td>Ficha mobile em abas; toque no atributo rola o dado [C]</td><td>Conteúdo pago, navegação funda [C]</td><td>Aplicar: abas inferiores e toque-para-rolar.</td></tr>
+<tr><td><b>Demiplane</b><br><a href="https://demiplane.com/changelog">changelog [V]</a></td><td>Regras ligadas à ficha por links contextuais [C]</td><td>Bugs de layout em telas pequenas registrados no changelog [V]</td><td>Aplicar: ficha ↔ regra por popover. Evitar: dependência de conteúdo externo.</td></tr>
+<tr><td><b>World Anvil</b></td><td>Wiki ligada por entidades [C]</td><td>Interface pesada, curva alta [C]</td><td>Aplicar: ligações NPC/lugar/item no Mestre.</td></tr>
+<tr><td><b>Alchemy RPG</b><br><a href="https://alchemyrpg.com">site [V]</a> · <a href="https://help.alchemyrpg.com/en/articles/9821384-player-orientation">orientação [V]</a></td><td>Imersão: som ambiente e efeitos controlados pelo mestre [V]</td><td>Para alguns críticos a imersão é exagerada [V: <a href="https://themarysue.com/?p=586179">The Mary Sue</a>]</td><td>Aplicar: cenas e ambientação opcionais. Evitar: efeito que atrapalha a leitura.</td></tr>
+<tr><td><b>Pathbuilder 2e</b><br><a href="https://apps.apple.com/us/app/pathbuilder-2e/id6740821064">App Store [V]</a></td><td>Ficha como app; criação em passos; exporta PDF [C]</td><td>Divisão web/mobile [fonte duvidosa]</td><td>Aplicar: assistente de criação por etapas.</td></tr>
+<tr><td><b>Linear</b><br><a href="https://linear.app/now/how-we-redesigned-the-linear-ui">redesenho [V]</a></td><td>Tema gerado de poucas variáveis (base, destaque, contraste) em LCH; Inter Display nos títulos [V]; listas densas, atalhos, paleta de comandos [C]</td><td>Frio, pouca personalidade [C]</td><td>Aplicar: tokens mínimos, listas densas, paleta de comandos. Evitar: minimalismo frio.</td></tr>
+<tr><td><b>Arc, Raycast, Notion, Things 3, Apple Fitness</b> [C]</td><td>Barra lateral por contexto (Arc), busca única (Raycast), vistas alternativas do mesmo dado (Notion), hierarquia e microanimação (Things), anéis de progresso (Fitness)</td><td>Curva (Arc), só desktop (Raycast), genérico (Notion), repetição de cartões (Fitness)</td><td>Aplicar: espaços Mestre/Jogador, busca global, alternar lista/tabela, anéis de PV/PF.</td></tr>
+</tbody></table></div>
+
+<h2 id="s3">3. Pesquisa visual: o que levar para a Taverna</h2>
+<ul>
+<li><b>Tipografia:</b> serifa de caráter só em títulos; sans neutra com números tabulares em dados. Escala de 4–5 níveis, hierarquia por peso e cor.</li>
+<li><b>Iconografia:</b> conjunto próprio, traço único, um símbolo por categoria (dano, cura, mágico). Hoje o app já tem ícones próprios; falta padronizar traço e peso.</li>
+<li><b>Textura e profundidade:</b> madeira só em superfícies grandes, nunca atrás de texto denso; elevação por escurecimento e borda fina; brilho apenas em foco e estado ativo.</li>
+<li><b>Menos cartões repetidos:</b> linhas de 40–48 px para perícias e itens; mestre-detalhe no tablet e desktop; tabelas ordenáveis; barras e anéis para PV/PF. Cartão só para entidades de destaque (personagem, NPC-chave). A tela Aventureiros (4 cartões idênticos) é o exemplo do que mudar.</li>
+<li><b>Responsividade:</b> celular com abas inferiores e folhas deslizantes; tablet em 2 colunas; desktop em 3; ultrawide limita a largura do texto e usa colunas extras para log de rolagens e notas.</li>
+<li><b>Navegação contextual:</b> Jogador com 4–5 destinos (Ficha, Ações, Inventário, Grimório, Diário); Mestre com camada própria (Cena, Combate, Gente, Mundo, Notas); troca de modo com cor distinta.</li>
+</ul>
+
+<h2 id="s4">4. Interatividade: classificação</h2>
+<p class="mut">Impacto na experiência · complexidade · custo de performance no celular · risco. Fontes principais: <a href="https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/">WCAG 2.2 [V]</a>, <a href="https://developer.chrome.com/docs/web-platform/view-transitions">View Transitions [V]</a>, <a href="https://www.redblobgames.com/grids/hexagons/implementation.html">hexágonos, Red Blob Games [V]</a>.</p>
+<div class="tw"><table><thead><tr><th>Possibilidade</th><th>Impacto</th><th>Complex.</th><th>Perf.</th><th>Risco</th><th>Nota</th></tr></thead><tbody>
+<tr><td>NH efetivo ao vivo + % de sucesso 3d6</td><td class="ok">Alto</td><td>Baixa</td><td>Baixa</td><td>Baixo</td><td>Maior valor para o jogo; reaproveita <code>engine/rules.js</code></td></tr>
+<tr><td>Modificadores rápidos (chips) e defesas ativas prontas</td><td class="ok">Alto</td><td>Média</td><td>Baixa</td><td>Baixo</td><td>Evita consultar o livro; já há Aparar/Esquiva no motor</td></tr>
+<tr><td>Resultado com margem e crítico (cor + ícone + texto)</td><td class="ok">Alto</td><td>Baixa</td><td>Baixa</td><td>Baixo</td><td>Regra de crítico a conferir no Módulo Básico (veio de memória)</td></tr>
+<tr><td>Dado 2D animado (resultado decidido antes)</td><td class="ok">Alto</td><td>Baixa</td><td>Baixa</td><td>Baixo</td><td>CSS/WAAPI; 400–700 ms; nunca decide o resultado</td></tr>
+<tr><td>Feedback de dano, cura e condições; barras com marcos</td><td class="ok">Alto</td><td>Baixa</td><td>Baixa</td><td>Baixo</td><td>Desfazer de poucos segundos; não só cor</td></tr>
+<tr><td>Grimório dinâmico (filtros, “lançar”, manutenção)</td><td class="ok">Alto</td><td>Média</td><td>Baixa</td><td>Baixo</td><td>Resolve também o vazamento mobile atual</td></tr>
+<tr><td>Inventário com menu de ações; carga/encumbrance ao vivo</td><td class="ok">Alto</td><td>Média</td><td>Baixa</td><td>Médio</td><td>Arrastar só como extra no desktop (WCAG 2.5.7)</td></tr>
+<tr><td>Paleta de comandos e atalhos</td><td>Médio</td><td>Média</td><td>Baixa</td><td>Baixo</td><td>Já existe busca Ctrl+K; evoluir</td></tr>
+<tr><td>Painéis expansíveis / bottom sheets</td><td>Médio</td><td>Baixa–média</td><td>Baixa</td><td>Baixo</td><td><code>&lt;details&gt;</code> e <code>&lt;dialog&gt;</code> nativos</td></tr>
+<tr><td>Transições contextuais (View Transitions)</td><td>Médio</td><td>Baixa</td><td>Baixa–média</td><td>Baixo</td><td>Com detecção de suporte e movimento reduzido</td></tr>
+<tr><td>Gestos mobile</td><td>Médio</td><td>Média</td><td>Baixa</td><td>Médio</td><td>Todo gesto com botão equivalente (WCAG 2.5.1)</td></tr>
+<tr><td>Som opcional (WebAudio)</td><td>Baixo–médio</td><td>Média</td><td>Baixa</td><td>Médio</td><td>Desligado por padrão; a trilha procedural já existe</td></tr>
+<tr><td>Mapa tático hexagonal (MVP: marcadores, medir, gabarito de área)</td><td class="ok">Alto no combate</td><td class="bad">Alta</td><td>Média</td><td class="bad">Médio–alto</td><td>Maior escopo; SVG até ~400 hexes, depois canvas</td></tr>
+<tr><td>Dados 3D com física</td><td>Médio</td><td>Alta</td><td class="bad">Alta</td><td>Médio</td><td>Só como módulo opcional; hoje desnecessário</td></tr>
+</tbody></table></div>
+
+<h2 id="s5">5. Tecnologia: o que é realmente necessário</h2>
+<p>A arquitetura atual (JS vanilla, sem build, <code>&lt;script&gt;</code> por arquivo) favorece soluções nativas. Nada foi instalado.</p>
+<div class="tw"><table><thead><tr><th>Opção</th><th>Veredito</th><th>Fundamento</th></tr></thead><tbody>
+<tr><td>Web Animations API, CSS transitions, <code>@starting-style</code></td><td class="ok">Necessária (nativa)</td><td>Cobre dado 2D, dano, cura, painéis. Custo zero.</td></tr>
+<tr><td>View Transitions API</td><td class="ok">Útil (nativa)</td><td>Mesmo documento: Chrome/Edge 111, Safari 18, Firefox 144 [V]. Entre documentos é menos suportado [V]. Usar com detecção.</td></tr>
+<tr><td><code>&lt;dialog&gt;</code> e Popover API</td><td class="ok">Necessária (nativa)</td><td>Foco, Esc e camada superior de graça. Substitui o modal manual.</td></tr>
+<tr><td>CSS anchor positioning</td><td class="warn">Opcional</td><td>Chrome 125 e Safari 26; Firefox ainda parcial [V]. Só com alternativa.</td></tr>
+<tr><td>Canvas 2D / SVG, WebAudio</td><td class="ok">Necessária se houver mapa/efeitos/som</td><td>Nativos. Hex e áreas de efeito são ~100 linhas próprias [C].</td></tr>
+<tr><td>Pointer Events próprios para arrastar</td><td class="ok">Necessária no mobile</td><td>Alça dedicada + alternativa por menu/botões.</td></tr>
+<tr><td>Motion (versão vanilla)</td><td class="warn">Útil, opcional</td><td>~2,3 KB (mini) [V parcial]. Só se a WAAPI ficar verbosa.</td></tr>
+<tr><td>GSAP</td><td class="warn">Excessiva agora</td><td>Gratuita inclusive plugins desde 30/04/2025 [V: <a href="https://webflow.com/blog/gsap-becomes-free">Webflow</a>]; ~27 KB gzip no pacote completo, valor de terceiros [V]. Sem necessidade que a WAAPI não cubra.</td></tr>
+<tr><td>Pragmatic drag and drop (Atlassian)</td><td class="warn">Alternativa</td><td>Agnóstico de framework, ~3,5 KB (fonte de terceiros) [V]; suporte a toque não confirmado.</td></tr>
+<tr><td>SortableJS</td><td class="warn">Alternativa</td><td>Vanilla [C]; teclado fraco.</td></tr>
+<tr><td>dnd-kit, Radix, React Three Fiber</td><td class="bad">Incompatíveis</td><td>Exigem React [C]. Migrar o framework não se justifica.</td></tr>
+<tr><td>Three.js, PixiJS, cannon-es/Rapier</td><td class="bad">Excessivas agora</td><td>Centenas de KB e GPU [C]. Só dados 3D reais justificariam, como módulo opcional.</td></tr>
+<tr><td>Rive, Lottie</td><td class="bad">Excessivas agora</td><td>Runtime pesado [C]; exigem artista produzindo animações.</td></tr>
+<tr><td>Preact, Lit, Svelte</td><td class="bad">Adiar</td><td>Exigem reescrita e toolchain. Web Components nativos bastam se precisar encapsular.</td></tr>
+</tbody></table></div>
+<div class="box"><b>Recomendação:</b> stack mínima, sem dependências novas: WAAPI + CSS + View Transitions (com detecção) + <code>&lt;dialog&gt;</code>/Popover + Pointer Events + Canvas/SVG + WebAudio. Reavaliar Motion mini só se necessário. Tamanhos e licenças marcados [C] precisam de confirmação quando a rede permitir.</div>
+
+<h2 id="s6">6. Backlog priorizado</h2>
+<p class="mut">Itens 1–6 da Fase 01 ficam registrados e entram nas etapas indicadas, sem retrabalho prévio.</p>
+<div class="tw"><table><thead><tr><th>#</th><th>Item</th><th>Etapa</th></tr></thead><tbody>
+<tr><td>P1</td><td>Núcleo GURPS na UI: NH efetivo + %, chips de modificadores, defesas, resultado com margem/crítico</td><td>Fase 08 (protótipo na 04)</td></tr>
+<tr><td>P1</td><td>Design system: tokens de cor/tipo/espaço, componentes, estados de foco, vazio, erro</td><td>Fase 05</td></tr>
+<tr><td>P1</td><td>Mobile: cabeçalho enxuto (hoje ~460 de 844 px), abas inferiores, alvos de 44 px, tabelas do Grimório/Biblioteca como cartões ou listas</td><td>Fase 06 (auditoria 01, itens 1–3)</td></tr>
+<tr><td>P1</td><td>Acessibilidade: 2 controles sem nome, h1 da Mesa, contraste medido, teclado, movimento reduzido</td><td>Fase 09 (item 4)</td></tr>
+<tr><td>P2</td><td>Dado 2D animado, feedback de dano/cura/condições, avisos que não cobrem conteúdo</td><td>Fase 07 (item 5)</td></tr>
+<tr><td>P2</td><td>Grimório dinâmico; inventário com menu de ações e carga ao vivo; menu do Jogador com 4–5 destinos</td><td>Fases 05–08</td></tr>
+<tr><td>P3</td><td>Paleta de comandos, painéis expansíveis, View Transitions, gestos com equivalentes</td><td>Fase 07</td></tr>
+<tr><td>P4</td><td>Mapa hex (MVP), som opcional, dados 3D opcionais</td><td>Fase 08, se houver demanda</td></tr>
+<tr><td>Infra</td><td>Supabase de teste isolado; baseline de regressão (round-trip JSON, contagens); testar modo Jogador online</td><td>Antes da Fase 10</td></tr>
+</tbody></table></div>
+
+<h2 id="s7">7. Três direções visuais para a Fase 03</h2>
+<p class="mut">Hipóteses para avaliação. Moodboards e protótipos virão na Fase 03/04.</p>
+<div class="dirs">
+<div class="box"><h3>A · Taverna Viva</h3><div class="sw" aria-hidden="true"><i style="background:#14100d"></i><i style="background:#3b2a1c"></i><i style="background:#d4a24c"></i><i style="background:#b5532e"></i></div><p>Evolução da identidade atual: madeira escura, luz de lanterna, serifa em títulos e sans em dados. Mais ar, menos moldura, cartões só para personagens. Menor risco, preserva a memória dos jogadores.</p></div>
+<div class="box"><h3>B · Grimório de Tinta</h3><div class="sw" aria-hidden="true"><i style="background:#17151a"></i><i style="background:#2b2833"></i><i style="background:#c9b27c"></i><i style="background:#7a2e3a"></i></div><p>Páginas de livro: papel escuro, tinta, ornamentos de manuscrito, tipografia editorial e listas em vez de painéis. Forte para grimório, diário e crônicas; exige cuidado com contraste e com telas de dados densos.</p></div>
+<div class="box"><h3>C · Mesa Tática</h3><div class="sw" aria-hidden="true"><i style="background:#0f1114"></i><i style="background:#1d2229"></i><i style="background:#e0a24a"></i><i style="background:#5a8f8a"></i></div><p>HUD limpo inspirado no Linear: tokens mínimos, listas densas, atalhos, painéis mestre-detalhe e dados em destaque. Melhor para sessão rápida e ultrawide; é o que mais se afasta do clima de taverna e pede ilustração para ganhar alma.</p></div>
+</div>
+<p><b>Sugestão:</b> prototipar A e C nas mesmas 3 telas (ficha, combate, grimório) e usar B como camada temática do diário e do grimório.</p>
+
+<h2 id="s8">8. Riscos, limitações e decisões pendentes</h2>
+<ul>
+<li><b>Evidências visuais externas ausentes</b> (capturas). Decisão: liberar os domínios de referência ou aceitar moodboards sem capturas oficiais.</li>
+<li><b>Fatos marcados [C]</b> (tamanhos, regras de crítico do GURPS, comportamentos de produtos) precisam de conferência. Regras GURPS devem ser validadas no Módulo Básico antes de implementar.</li>
+<li><b>Sem Supabase de teste</b>: sincronização e modo Jogador online não são testáveis na v2. Decisão: você cria o projeto Supabase vazio.</li>
+<li><b>Skills do Hub não localizadas.</b> Decisão: onde está o Hub?</li>
+<li><b>Escopo do mapa tático</b> pode dominar a Fase 08. Decisão: MVP ou adiar.</li>
+<li><b>Dispositivo físico</b>: tudo foi testado em emulação.</li>
+<li>Git: tag <code>v0-prod-baseline</code> só existe localmente (push de tags e da branch <code>dev</code> foi recusado); a base é o commit <code>8cc05e5</code> na <code>main</code>.</li>
+</ul>
+<p class="mut">Nenhuma ação desta fase alterou a Online original, o <code>taverna-infinita</code> normal ou qualquer banco. Aguardando sua aprovação para a Fase 03.</p>
+</main>
