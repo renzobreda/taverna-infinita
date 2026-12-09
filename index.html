@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' blob: data: https://*.supabase.co; media-src 'self' blob:; object-src 'none'; frame-src 'self' blob:">
+<title>Taverna Infinita — GURPS 4ª edição</title>
+<meta name="description" content="Ferramenta de mesa independente para GURPS 4ª edição: fichas, mesa do mestre, combate, atlas e crônicas. Offline e local.">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/taverna.css">
+</head>
+<body>
+<!-- Sprite de ícones originais (traço em latão) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-hall" viewBox="0 0 24 24"><path d="M4 21V10a8 8 0 0 1 16 0v11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 21v-6a3 3 0 0 1 6 0v6M2 21h20" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><path d="M2 9h20M5 9l-1 11M19 9l1 11M8 9V6h8v3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 6c0-2 1.5-2.5 1.5-4" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 3H21v6.5L10 20.5 3.5 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 12l6 6M3 21l3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 6v12M7 10h10" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16.5" cy="8.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 20c.6-4 3-6 6-6s5.4 2 6 6M14 14.5c3 0 5.5 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-skull" viewBox="0 0 24 24"><path d="M12 2c5 0 8 3.5 8 8 0 2.5-1 4-2.5 5v3h-11v-3C5 14 4 12.5 4 10c0-4.5 3-8 8-8z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><circle cx="15" cy="10" r="1.8" fill="currentColor"/><path d="M9 21v-3M12 21v-3M15 21v-3" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="4.5" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9.5" cy="5.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="14.5" cy="5.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8h7M9 12h7M9 16h5" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="i-quill" viewBox="0 0 24 24"><path d="M20 3C11 4 6 10 4 21c3-6 7-9 11-10-2-1-3-1-5-1 4-1 7-3 10-7z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-seal" viewBox="0 0 24 24"><path d="M5 3h14v12l-7 6-7-6z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-banner" viewBox="0 0 24 24"><path d="M5 2v20M5 3h13l-3 4 3 4H5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-anvil" viewBox="0 0 24 24"><path d="M3 7h13c0 2 2 3 5 3-1 2-3 3-6 3h-1l1 4H8l1-4c-4 0-6-2-6-6z M6 21h12" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2h6M10 2v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 8V2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 15h10" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.6 6.6 7 .5-5.4 4.5 1.8 6.9L12 16.8 6 20.5l1.8-6.9L2.4 9.1l7-.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3 10h18v10H3zM3 10a9 6 0 0 1 18 0M11 12h2v3h-2z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.5 12H22M18 12v4M21 12v3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 9H10a6 6 0 0 0 0 12h3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H3v-8h18v8h-3M6 14h12v8H6z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c-4 0-7-3-7-7 0-4 4-6 4-11 3 2 4 4 4 7 1-1 2-2 2-4 3 2 4 5 4 8 0 4-3 7-7 7z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+<div id="app" aria-live="off"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="rollfx"></div>
+<noscript><p style="padding:2rem;color:#eac889">A Taverna Infinita precisa de JavaScript habilitado no navegador.</p></noscript>
+<script src="js/engine/rules.js"></script>
+<script src="js/engine/dice.js"></script>
+<script src="js/engine/character.js"></script>
+<script src="js/engine/combat.js"></script>
+<script src="js/engine/fenda.js"></script>
+<script src="data/acervo.js"></script>
+<script src="data/catalogo_mb.js"></script>
+<script src="data/catalogo_equip.js"></script>
+<script src="data/catalogo_criaturas.js"></script>
+<script src="js/app/db.js"></script>
+<script src="js/app/core.js"></script>
+<script src="js/app/io.js"></script>
+<script src="js/views/shell.js"></script>
+<script src="js/views/entrada.js"></script>
+<script src="js/views/campanha.js"></script>
+<script src="js/views/ficha.js"></script>
+<script src="js/views/atores.js"></script>
+<script src="js/views/combate.js"></script>
+<script src="js/views/mesa_grupo.js"></script>
+<script src="js/views/mesa.js"></script>
+<script src="js/views/atlas.js"></script>
+<script src="js/views/cronicas.js"></script>
+<script src="js/views/diario.js"></script>
+<script src="js/views/mundo.js"></script>
+<script src="js/views/forja.js"></script>
+<script src="js/views/biblioteca.js"></script>
+<script src="js/views/ferramentas.js"></script>
+<script src="js/views/config.js"></script>
+<script src="js/app/catalogo.js"></script>
+<script src="js/views/catalogo_ui.js"></script>
+<script src="js/views/paleta.js"></script>
+<script src="js/views/trilha.js"></script>
+<script src="js/app/demo.js"></script>
+<script src="js/online/config.js"></script>
+<script src="js/online/sync.js"></script>
+<script src="js/online/view.js"></script>
+<script src="js/app/main.js"></script>
+</body>
+</html>
