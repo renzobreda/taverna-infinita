@@ -99,7 +99,14 @@
   function actors(cat) { const c = campaign(); if (!c) return []; return db.all('actor', c.id).filter(a => (!cat || a.category === cat) && (isGM() || a.visibility !== 'mestre')); }
   async function portraitImg(id, cls) { const img = h('img.' + (cls || 'portrait'), { alt: '' }); if (id) { if (/^data:image\//.test(id)) img.src = id; else { const u = await db.blobURL(id); if (u) img.src = u; } } return img; }
   /** Retrato gerado localmente (busto estilizado, determinístico pelo nome) quando não há retrato enviado. */
+  /* Retratos pintados (pacote preliminar, baixa resolução) usados só como padrão para os personagens da demonstração; o retrato enviado pelo usuário sempre vem antes. */
+  const ART = { ilsa: 'ilsa', mira: 'mira', bertrand: 'bertrand', doran: 'duric', lobo: 'lobo', jan: 'taverneiro', ganrik: 'cultista_vermelho', salteador: 'cultista_azul' };
   function crest(name, category) {
+    const k = String(name || '').replace(/\(.*?\)/g, '').trim().split(/\s+/)[0].toLowerCase().replace(/,$/, '');
+    if (ART[k] && /\(DEMO\)|Lobo Cinzento/i.test(String(name))) return 'assets/art/portraits/' + ART[k] + '.webp';
+    return crestDrawn(name, category);
+  }
+  function crestDrawn(name, category) {
     const nm = String(name || '?').replace(/\(.*?\)/g, '').trim(); let hs = 0; for (const ch of nm) hs = (hs * 31 + ch.charCodeAt(0)) >>> 0;
     const pick = (a) => a[hs % a.length], pick2 = (a) => a[(hs >>> 3) % a.length];
     const skin = pick([['#efc9a5', '#c48f6a'], ['#e2b48c', '#b9835d'], ['#c99772', '#946446'], ['#a8744f', '#7a4d32'], ['#f1d3b8', '#cfa07c']]);

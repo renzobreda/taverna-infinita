@@ -391,3 +391,4 @@ body[data-route=forja] .tabs button[aria-selected=true]{color:var(--gold);backgr
 .invrow{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;min-height:54px;padding:4px 6px;border-bottom:1px solid var(--line)}
 .invrow .ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(0,0,0,.4);border:1px solid var(--line-2);color:var(--brass)}
 .invrow b{display:block;color:var(--ivory)}.invrow small{color:var(--muted)}.invrow .kg{color:var(--muted);font-size:.85rem}
+img.portrait[src^="assets/art/"]{object-fit:cover;object-position:50% 25%;image-rendering:auto}

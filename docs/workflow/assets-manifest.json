@@ -1,0 +1,462 @@
+[
+  {
+    "file": "backgrounds/bg_taverna.webp",
+    "width": 372,
+    "height": 136,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "backgrounds/bg_masmorra.webp",
+    "width": 267,
+    "height": 136,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "backgrounds/bg_cidade_noturna.webp",
+    "width": 250,
+    "height": 136,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "backgrounds/bg_floresta.webp",
+    "width": 245,
+    "height": 136,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "backgrounds/bg_montanhas.webp",
+    "width": 187,
+    "height": 136,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "backgrounds/bg_pergaminho.webp",
+    "width": 162,
+    "height": 136,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "portraits/retrato_mira.webp",
+    "width": 118,
+    "height": 138,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "portraits/retrato_ilsa.webp",
+    "width": 110,
+    "height": 138,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "portraits/retrato_bertrand.webp",
+    "width": 108,
+    "height": 138,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "portraits/retrato_duric.webp",
+    "width": 107,
+    "height": 138,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "portraits/retrato_lobo.webp",
+    "width": 106,
+    "height": 138,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "portraits/retrato_cultista_vermelho.webp",
+    "width": 114,
+    "height": 138,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "portraits/retrato_cultista_azul.webp",
+    "width": 107,
+    "height": 138,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "portraits/retrato_taverneiro.webp",
+    "width": 121,
+    "height": 138,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "panels/painel_ouro.webp",
+    "width": 103,
+    "height": 128,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "panels/painel_prata.webp",
+    "width": 100,
+    "height": 128,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "panels/painel_arcana.webp",
+    "width": 99,
+    "height": 128,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "panels/painel_cartao.webp",
+    "width": 88,
+    "height": 128,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "panels/painel_pergaminho.webp",
+    "width": 118,
+    "height": 128,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "panels/painel_madeira.webp",
+    "width": 109,
+    "height": 128,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "panels/painel_escuro.webp",
+    "width": 123,
+    "height": 128,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_combate.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_grupo.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_ficha.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_grimorio.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_inventario.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_arsenal.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_forja.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_diario.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_biblioteca.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_atlas.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_mundo.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_campanha.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_dados.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_pericia.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_condicao.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_fogo.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_magia.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_item.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_nota.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_config.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_info.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_alerta.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "icons_raster/ico_chat.webp",
+    "width": 46,
+    "height": 45,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "tiles/tile_pedra.webp",
+    "width": 55,
+    "height": 56,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "tiles/tile_madeira.webp",
+    "width": 56,
+    "height": 56,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "tiles/tile_terra.webp",
+    "width": 55,
+    "height": 56,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "tiles/tile_grama.webp",
+    "width": 58,
+    "height": 56,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "tiles/tile_agua.webp",
+    "width": 57,
+    "height": 56,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "textures/textura_couro.webp",
+    "width": 79,
+    "height": 97,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "textures/textura_metal.webp",
+    "width": 80,
+    "height": 97,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "textures/textura_pedra.webp",
+    "width": 78,
+    "height": 97,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "textures/textura_tecido_vermelho.webp",
+    "width": 79,
+    "height": 97,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "textures/textura_tecido_azul.webp",
+    "width": 78,
+    "height": 97,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "textures/textura_tecido_roxo.webp",
+    "width": 78,
+    "height": 97,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "textures/textura_tecido_verde.webp",
+    "width": 79,
+    "height": 97,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "textures/textura_pergaminho.webp",
+    "width": 78,
+    "height": 97,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "props/obj_cristal.webp",
+    "width": 50,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "props/obj_barril.webp",
+    "width": 54,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "props/obj_caixa.webp",
+    "width": 54,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "props/obj_fogueira.webp",
+    "width": 64,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "props/obj_lampiao.webp",
+    "width": 51,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "props/obj_pocao_azul.webp",
+    "width": 54,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "props/obj_pocao_vermelha.webp",
+    "width": 55,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "props/obj_livro.webp",
+    "width": 62,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "props/obj_mapa.webp",
+    "width": 68,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "props/obj_pena.webp",
+    "width": 67,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "decor/selo_aprovado.webp",
+    "width": 69,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "decor/selo_negado.webp",
+    "width": 71,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "decor/selo_pendente.webp",
+    "width": 71,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "decor/selo_importante.webp",
+    "width": 71,
+    "height": 67,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "dice/dado_1.webp",
+    "width": 51,
+    "height": 54,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "dice/dado_2.webp",
+    "width": 53,
+    "height": 54,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "dice/dado_3.webp",
+    "width": 52,
+    "height": 54,
+    "source": "recorte do painel gerado"
+  },
+  {
+    "file": "frames/moldura_ouro.svg",
+    "source": "vetor original transparente"
+  },
+  {
+    "file": "frames/moldura_prata.svg",
+    "source": "vetor original transparente"
+  },
+  {
+    "file": "frames/moldura_arcana.svg",
+    "source": "vetor original transparente"
+  },
+  {
+    "file": "frames/moldura_brasa.svg",
+    "source": "vetor original transparente"
+  }
+]
