@@ -30,7 +30,7 @@
     const side = h('nav.side#side', { 'aria-label': 'Alas da taverna' },
       h('button.brand-s', { onclick: () => go('entrada'), title: 'Voltar à entrada' }, h('img', { src: 'assets/icons/emblema.svg', alt: '' }), h('span', h('b', 'TAVERNA'), h('i', 'INFINITA · GURPS 4e'))),
       nav.map(([sec, items]) => [h('div.nav-sec', sec), h('div.nav', items.map(([k, label, ic]) => h('a', { href: '#/' + k, 'aria-current': r.name === k ? 'page' : null, onclick: () => $('#side').classList.remove('open') }, icon(ic), label)))]));
-    mainEl = h('main.content#content', { tabindex: '-1' });
+    mainEl = h('main.content.view-fade#content', { tabindex: '-1' });
     const ALL = NAV_GM.concat(NAV_PL).flatMap(([, items]) => items), meta = Object.fromEntries(ALL.map(([k, l, ic]) => [k, [l, ic]]));
     const tabKeys = isGM() ? ['mesa', 'combate', 'aventureiros', 'grimorio'] : ['aventureiros', 'acoes', 'forja', 'grimorio'];
     const navItems = (isGM() ? NAV_GM : NAV_PL).flatMap(([, items]) => items), lab = Object.fromEntries(navItems.map(([k, l, ic]) => [k, [l, ic]]));

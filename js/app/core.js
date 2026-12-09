@@ -154,6 +154,7 @@
       h('label.field', h('span', 'Dados físicos (opcional)'), phys), h('label.check', secret, 'Teste secreto do mestre'), h('small.src', 'Regras: ' + TI.rules.ref('roll.crit'))),
       [h('button.btn', { onclick: () => go(true) }, 'Usar dados físicos'), h('button.btn.primary', { onclick: () => go(false) }, icon('dice'), ' Rolar 3d6')]);
   }
+  const reduceMotion = () => state.reduceMotion || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   function showRoll(r, label) {
     const host = $('#rollfx'); if (!host) { toast(rollText(r)); return; }
     clear(host);
@@ -162,6 +163,13 @@
       h('div.rc-label', label || ''),
       h('div.rc-dice', (r.faces || []).map(f => h('span.die', String(f)))),
       h('div.rc-total', String(r.total)), h('div.rc-res', r.result ? TI.dice.RESULT_LABEL[r.result] + ` (margem ${r.margin >= 0 ? '+' : ''}${r.margin})` : rollText(r))));
+    /* Fase 07: dados rolam e pousam; o resultado já foi sorteado (nada aqui altera regras). Sem movimento se o usuário ou o sistema pedir. */
+    if (!reduceMotion() && host.animate) {
+      const dice = [...host.querySelectorAll('.die')], real = dice.map(d => d.textContent), tot = host.querySelector('.rc-total'), res = host.querySelector('.rc-res');
+      dice.forEach((d, i) => { const iv = setInterval(() => { d.textContent = String(1 + Math.floor(Math.random() * 6)); }, 70); setTimeout(() => { clearInterval(iv); d.textContent = real[i]; }, 480 + i * 90);
+        d.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(-16px) rotate(200deg)' }, { transform: 'translateY(0) rotate(360deg)' }], { duration: 520 + i * 90, easing: 'cubic-bezier(.2,0,0,1)' }); });
+      [tot, res].forEach(x => x && x.animate([{ opacity: 0, transform: 'scale(.7)' }, { opacity: 0, transform: 'scale(.7)', offset: .75 }, { opacity: 1, transform: 'scale(1)' }], { duration: 760, easing: 'cubic-bezier(.2,0,0,1)' }));
+    }
     host.classList.add('show'); clearTimeout(host._t); host._t = setTimeout(() => host.classList.remove('show'), 4200);
   }
 

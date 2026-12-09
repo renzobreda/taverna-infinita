@@ -75,3 +75,8 @@ Regras GURPS (críticos, alcance, condições) a validar; Lighthouse/Core Web Vi
 ## 05H (Crônicas, Contratos, Facções, Habitantes, Adversários, Bestiário)
 - Só apresentação (CSS por rota, sem mudar lógica): acento por categoria (habitantes dourado, adversários brasa, bestiário verde, facções roxo, contratos pergaminho), cartões com borda de categoria e retrato maior, contratos como papéis do quadro, crônicas com texto em fonte narrativa.
 - Verificado: sem rolagem horizontal; controles iguais ao original (único "diverge": campo de Ferramentas renomeado).
+
+## Fase 07 (interatividade e movimento; aguardando homologação)
+- Implementado: rolagem de 3d6 com dados que rolam e pousam e total/resultado que aparecem ao fim (resultado já sorteado antes; nada altera regra); feedback de dano/cura com número flutuante e pulso no cartão; entrada de tela com fade; faixa de turnos com transição. Todos desligados por "reduzir animações" (preferência do app) ou prefers-reduced-motion; fallback mostra o resultado direto.
+- Testado (Chromium): PV −1 com flutuante e rolagem nos dois modos (com e sem movimento), sem erros; sem rolagem horizontal; paridade de controles mantida.
+- Não implementado nesta passada: arrastar-e-soltar, gestos, som novo (já existe sons de dados opcionais), View Transitions, mapa tático. Pendente: teste em dispositivo físico, desempenho medido, leitor de tela anunciando dano/cura.

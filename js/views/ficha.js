@@ -27,6 +27,15 @@
         if (field === 'hp' && after < before) for (const al of TI.combat.thresholdsCrossed(before, after, d.HP)) TI.views.logEvent(t, c, `${a.name}: ${al}`, 'tecnico', { alert: true });
       }, { campaignId: c.id, sessionId: c.activeSessionId });
       TI.ui.broadcastPublic();
+      /* Fase 07: feedback visual de dano/cura (número flutuante + pulso do retrato). Só apresentação. */
+      requestAnimationFrame(() => { try {
+        const reduce = TI.ui.state.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches; const a0 = target.actorId ? db.get(target.actorId) : null;
+        const d = setTo != null ? null : delta; if (d == null || !d) return;
+        const el = document.querySelector('.ccard.sel, .rib.act, .ccard') ; if (!el || !el.animate) return;
+        const r = el.getBoundingClientRect(), f = document.createElement('div'); f.setAttribute('aria-hidden', 'true'); f.className = 'vfloat ' + (d < 0 ? 'dmg' : 'heal'); f.textContent = (d < 0 ? '−' : '+') + Math.abs(d) + ' ' + field.toUpperCase();
+        f.style.left = (r.left + r.width / 2) + 'px'; f.style.top = (r.top + 30) + 'px'; document.body.appendChild(f);
+        if (reduce) setTimeout(() => f.remove(), 1800); else { f.animate([{ opacity: 1, transform: 'translate(-50%,0)' }, { opacity: 0, transform: 'translate(-50%,-42px)' }], { duration: 800, easing: 'ease-out' }).onfinish = () => f.remove(); el.animate(d < 0 ? [{ boxShadow: '0 0 0 0 var(--err)' }, { boxShadow: '0 0 0 12px transparent' }] : [{ boxShadow: '0 0 0 0 var(--ok)' }, { boxShadow: '0 0 0 14px transparent' }], { duration: 600 }); }
+        void a0; } catch (e) { /* feedback é opcional */ } });
     } finally { busy = false; }
   }
 

@@ -437,3 +437,14 @@ body[data-route=cronicas] .panel p.src,body[data-route=cronicas] .panel p.muted,
 body[data-route=cronicas] .badge{margin-right:.2rem}
 body[data-route=faccoes] .panel{border-top:3px solid var(--cat)}
 body[data-route=faccoes] .panel h3{font-size:1.3rem;color:var(--ivory)}
+
+/* ===== FASE 07 — feedback de jogo ===== */
+.vfloat{position:fixed;z-index:300;pointer-events:none;font:700 1.6rem var(--f-title);text-shadow:0 2px 12px #000}
+.vfloat.dmg{color:var(--err)}.vfloat.heal{color:var(--ok)}
+#rollfx .rollcard .die{display:inline-grid;place-items:center;min-width:2.2rem;height:2.2rem;border-radius:8px;background:linear-gradient(135deg,#f3e3c4,#c9ad7c);color:#1a1208;font-weight:700;box-shadow:0 6px 10px -4px #000}
+#rollfx .rollcard .rc-total{font-family:var(--f-title);font-size:2.4rem;color:var(--gold);text-shadow:0 0 18px rgba(227,168,80,.5)}
+#rollfx .rollcard.sucesso-critico .rc-total,#rollfx .rollcard.sucesso .rc-total{color:var(--ok)}
+#rollfx .rollcard.falha .rc-total,#rollfx .rollcard.falha-critica .rc-total{color:var(--err)}
+.tribbon .rib.act{animation:ti-turn .5s var(--ease)}
+@keyframes ti-turn{from{transform:translateY(6px) scale(.92);opacity:.6}}
+.view-fade{animation:ti-up var(--t-base) var(--ease)}
