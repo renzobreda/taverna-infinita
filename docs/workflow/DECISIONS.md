@@ -30,3 +30,10 @@ Regras GURPS (críticos, alcance, condições) a validar; Lighthouse/Core Web Vi
 - 05A: prototypes/fase05a (retratos e ícones SVG autorais, Fraunces + Inter + IM Fell English, acento por tela, combate com faixa de turnos, ficha com medidores, grimório em livro, inventário com carga) e docs/workflow/FASE_05A.html (antes/depois). Ilustração do salão reaproveitada do produto original.
 - Fora de escopo permanente: apps nativos, APK, PWA. Mapa tático hex segue no roadmap. Regras GURPS pendentes seguem "a validar".
 - Não verificado: contraste medido das novas paletas, leitor de tela, dispositivo físico, Lighthouse.
+
+## Fase 05B (implementada sobre o produto completo; aguardando homologação)
+- Implementação sobre a base funcional completa da Online (não o protótipo): camada css/ti2.css (tokens + componentes), fontes Fraunces/Inter/IM Fell, retrato gerado (shell.js) como fallback sem retrato, atributo data-route para acento por tela, ajustes responsivos (barra superior em 1 linha, tabelas roláveis, alvos de 44 px em ponteiro grosso).
+- Paridade: Mestre 1459 controles = original; Jogador 922 = original (27 e 22 telas/abas). Engine, sync, papéis e demais telas idênticos byte a byte. Ver design-system/paridade.html.
+- "Mãos livres" não existe no original; era elemento visual do protótipo sem função. Recurso novo = Fase 08, com regras GURPS validadas.
+- Ícones autorais do protótipo NÃO integrados (revisão e cobertura pendentes). Retratos gerados são provisórios; upload do usuário preservado.
+- Deploy: preview no projeto taverna-infinita-online-v2 (não é produção; main inalterada). Pendente: Supabase isolado, Lighthouse, contraste medido em telas reais, leitor de tela, dispositivo físico, fonte local x Google Fonts.
