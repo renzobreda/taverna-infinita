@@ -105,15 +105,32 @@
   }
 
   /* ---------- Grimório ---------- */
+  /* Grimório em livro: índice de magias à esquerda, página da magia à direita. Mesmos dados e mesma ação "Lançar" da tabela original. */
+  const CHANCE3D6 = [0.5, 1.9, 4.6, 9.3, 16.2, 25.9, 37.5, 50.0, 62.5, 74.1, 83.8, 90.7, 95.4, 98.1, 99.5, 100];
+  const chance3d6 = (nh) => nh == null ? null : nh < 3 ? 0 : nh >= 18 ? 100 : CHANCE3D6[nh - 3];
+  const schoolIcon = (col) => /fogo/i.test(col || '') ? 'flame' : /luz|l\/t|lumin/i.test(col || '') ? 'star' : /movi|ar\b|vento|ener/i.test(col || '') ? 'bolt' : /conhec|mente|adivin/i.test(col || '') ? 'eye' : 'flask';
+  const gems = (cost) => { const n = Math.min(8, Math.max(0, parseInt(cost, 10) || 0)); return h('span.gems', { 'aria-label': n ? n + ' PF' : 'sem custo registrado' }, n ? Array.from({ length: n }, () => h('i.gem')) : h('small', '—')); };
+  function spellBook(a) {
+    const gm = isGM(); void gm; const sels = TI.views._spSel = TI.views._spSel || {}; const idx = Math.min(sels[a.id] || 0, a.spells.length - 1), s = a.spells[idx];
+    const nhOf = (sp) => CH.skillLevel(a, { ...sp, attr: sp.attr || 'IQ' }), nh = nhOf(s), ch = chance3d6(nh);
+    const cast = () => TI.ui.rollDialog({ label: `${a.name}: ${s.name}`, nh: nh ?? 10, actorId: a.id, onDone: async () => { const cost = parseInt(s.cost, 10); if (cost && await TI.ui.confirmDlg('Gastar PF', `Deduzir ${cost} PF de ${a.name}?`, 'Deduzir')) TI.views.applyVital({ actorId: a.id }, 'fp', -cost, 'mágica ' + s.name); } });
+    const list = h('div.sp-idx', a.spells.map((sp, i) => h('button.sp-i' + (i === idx ? '.sel' : ''), { type: 'button', 'aria-pressed': String(i === idx), onclick: () => { sels[a.id] = i; TI.views.render(); } },
+      h('span.gl', icon(schoolIcon(sp.college))), h('span', h('b.t', sp.name), h('small', ' ' + (sp.college || 'sem escola'))), gems(sp.cost))));
+    const stat = (k, v) => h('div', h('span.eyebrow', k), h('b.fr', v || '—'));
+    const page = h('div.sp-pg', icon(schoolIcon(s.college), 'wm'), h('span.eyebrow', 'Escola · ' + (s.college || '—')), h('h3.t', s.name),
+      s.notes ? h('p.sp-notes', h('span.eyebrow', 'Notas e fonte'), s.notes) : h('p.sp-notes.muted', 'Sem notas registradas. Registre custo, tempo e duração com a página da fonte.'),
+      h('div.sp-stats', stat('Custo', s.cost), stat('Tempo', s.time), stat('Duração', s.duration), stat('Manutenção', s.maintain),
+        h('div', h('span.eyebrow', 'NH ' + (nh ?? '—')), ch == null ? h('b.fr', '—') : [h('div.bar', h('i', { style: { width: ch + '%' } })), h('small.muted', ch + '% de sucesso')])),
+      h('div.row', h('button.btn.primary', { onclick: cast }, icon('flask'), 'Lançar')));
+    return h('section.panel.book-panel', h('div.row.between', h('h3', a.name), h('a', { href: '#/' + TI.views.routeFor(a) + '/' + a.id }, 'Ficha')), h('div.book', list, page));
+  }
   route('grimorio', { title: 'Grimório', render: () => {
     const c = campaign(); const gm = isGM();
     const casters = TI.views.actors().filter(a => (a.spells || []).length);
     const items = db.all('magicitem', c.id).filter(i => gm || i.visibility !== 'mestre');
     return h('div.stack', pageHead('Grimório', 'Magias, poderes e itens mágicos registrados nas fichas. Automação apenas do custo em PF (transação); demais efeitos conforme o sistema de magia ativo e a fonte.', gm ? [h('button.btn.primary', { onclick: newItem }, icon('plus'), 'Item mágico')] : []),
       h('p.src', TI.rules.ref('magic.std') + ' · Livros no acervo: GURPS Magic/Magia 4e, Thaumatology (não processados integralmente — registre custo/tempo/duração com página).'),
-      casters.length ? casters.map(a => h('div.panel', h('div.row.between', h('h3', a.name), h('a', { href: '#/' + TI.views.routeFor(a) + '/' + a.id }, 'Ficha')),
-        h('table.t', h('tr', ['Mágica', 'Escola', 'NH', 'Custo', 'Tempo', 'Duração', 'Manut.', 'Notas', ''].map(x => h('th', x))), a.spells.map(s => { const nh = CH.skillLevel(a, { ...s, attr: s.attr || 'IQ' }); return h('tr', h('td', s.name), h('td', s.college || ''), h('td.n', nh ?? '—'), h('td', s.cost || ''), h('td', s.time || ''), h('td', s.duration || ''), h('td', s.maintain || ''), h('td', h('small', s.notes || '')),
-          h('td', h('button.btn.sm', { onclick: () => TI.ui.rollDialog({ label: `${a.name}: ${s.name}`, nh: nh ?? 10, actorId: a.id, onDone: async () => { const cost = parseInt(s.cost, 10); if (cost && await TI.ui.confirmDlg('Gastar PF', `Deduzir ${cost} PF de ${a.name}?`, 'Deduzir')) TI.views.applyVital({ actorId: a.id }, 'fp', -cost, 'mágica ' + s.name); } }) }, 'Lançar'))); })))) : TI.ui.emptyState('Nenhuma magia registrada', 'Adicione magias na aba "Magias e poderes" da ficha.'),
+      casters.length ? casters.map(spellBook) : TI.ui.emptyState('Nenhuma magia registrada', 'Adicione magias na aba "Magias e poderes" da ficha.'),
       h('div.panel', h('h3', 'Itens mágicos'), items.length ? h('table.t', h('tr', ['Item', 'Portador', 'Efeito', 'Energia/recarga', 'Fonte'].map(x => h('th', x))), items.map(i => h('tr', h('td', i.name), h('td', (db.get(i.holderId) || {}).name || '—'), h('td', i.effect), h('td', i.charges || ''), h('td.src', i.source || '')))) : h('p.muted', 'Nenhum.')));
   } });
   async function newItem() {

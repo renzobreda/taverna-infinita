@@ -34,7 +34,9 @@
   function vitalMeter(label, cur, max, cls, onDelta, onSet) {
     const pct = Math.max(0, Math.min(100, (cur / max) * 100));
     const inp = h('input', { type: 'number', value: cur, 'aria-label': label + ' atual', onchange: (e) => onSet(Number(e.target.value)) });
-    return h('div.meter' + (cls ? '.' + cls : '') + (cur < 0 ? '.neg' : ''),
+    const R = 46, CIRC = 2 * Math.PI * R, arc = CIRC * .75, col = cur < 0 || cur / max < 1 / 3 ? 'var(--err)' : cls === 'fp' ? 'var(--amber)' : 'var(--ok)';
+    const gauge = h('div.gauge', { 'aria-hidden': 'true' }); gauge.innerHTML = `<svg viewBox="0 0 120 120"><circle class="gt" cx="60" cy="60" r="${R}" stroke-dasharray="${arc} ${CIRC}" transform="rotate(135 60 60)"/><circle class="gv" cx="60" cy="60" r="${R}" style="stroke:${col}" stroke-dasharray="${arc * (cur < 0 ? 0 : pct / 100)} ${CIRC}" transform="rotate(135 60 60)"/></svg><div class="gtx"><b class="fr">${cur}</b><span>/ ${max}</span><small>${label}</small></div>`;
+    return h('div.meter' + (cls ? '.' + cls : '') + (cur < 0 ? '.neg' : ''), gauge,
       h('div.lbl', h('span', label), h('b', `${cur}/${max}`)), h('div.track', h('div.fill', { style: { width: (cur < 0 ? 100 : pct) + '%' } })),
       h('div.pm', h('button.btn.sm', { 'aria-label': label + ' −1', onclick: () => onDelta(-1) }, '−'), inp, h('button.btn.sm', { 'aria-label': label + ' +1', onclick: () => onDelta(1) }, '+')));
   }
@@ -266,7 +268,7 @@
     const drawSide = () => {
       clear(sidePanel); const d = CH.derived(a); const pb = CH.pointBreakdown(a); const val = CH.validate(a, prof);
       sidePanel.append(
-        h('div.panel', h('div.row', TI.views.portraitEl(a.portrait, 'portrait.big', a.name, a.category), h('div', h('h2', { style: { margin: 0 } }, a.name), h('small', [a.race, a.profession].filter(Boolean).join(' · ')))),
+        h('div.panel.sheet-hero', h('div.row', TI.views.portraitEl(a.portrait, 'portrait.big', a.name, a.category), h('div', h('h2', { style: { margin: 0 } }, a.name), h('small', [a.race, a.profession].filter(Boolean).join(' · ')))),
           h('div.row', { style: { marginTop: '.5rem' } }, h('button.btn.sm', { onclick: async () => { const n = await TI.ui.promptDlg('Renomear personagem', 'Nome do personagem', a.name || ''); if (n == null) return; const nm = String(n).trim(); if (!nm) { toast('O nome não pode ficar vazio.', 'warn'); return; } a.name = nm; await save('Renomear personagem'); rerender(); } }, 'Editar nome'), h('button.btn.sm', { onclick: async () => { const f = await TI.ui.pickFile('image/*'); if (!f) return; if (!/^image\/(png|jpeg|webp|gif)$/.test(f.type)) { toast('Use PNG, JPG, WebP ou GIF.', 'warn'); return; } if (f.size > 12 * 1024 * 1024) { toast('Imagem maior que 12 MB.', 'warn'); return; } const u = URL.createObjectURL(f); const url = await portraitEditor(u); URL.revokeObjectURL(u); if (url) { a.portrait = url; await save('Retrato'); rerender(); } } }, 'Retrato'), (a.portrait && /^data:image\//.test(a.portrait)) ? h('button.btn.sm', { onclick: async () => { const url = await portraitEditor(a.portrait); if (url) { a.portrait = url; await save('Ajustar retrato'); rerender(); } } }, 'Ajustar') : null, a.portrait ? h('button.btn.sm', { onclick: async () => { a.portrait = null; await save('Remover retrato'); rerender(); } }, 'Remover') : null)),
         actorCard(a, { onOpen: () => {} }),
         h('div.panel', h('h4', 'Pontos'), h('div.ptsum',

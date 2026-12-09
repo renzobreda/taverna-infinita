@@ -320,3 +320,46 @@ body::before{background:linear-gradient(180deg,rgba(10,7,5,.72),rgba(10,7,5,.93)
 .page-h h1::first-letter{-webkit-text-fill-color:initial;color:var(--amber)}
 body::before{background-image:linear-gradient(180deg,rgba(10,7,5,.55),rgba(10,7,5,.88) 65%),radial-gradient(900px 600px at 12% -8%,color-mix(in srgb,var(--amb) 24%,transparent),transparent 70%),url("../assets/img/salao_v2.svg")}
 .page-h .ala-mark{opacity:.14}
+
+/* ===== 05E — recomposição das telas: medidores em arco, placas, ficha, grimório em livro ===== */
+.meter{position:relative}
+.meter .gauge{position:relative;width:118px;height:118px;margin:0 auto -4px}
+.meter .gauge svg{width:100%;height:100%;overflow:visible}
+.meter .gauge circle{fill:none;stroke-width:9;stroke-linecap:round}
+.meter .gauge .gt{stroke:rgba(255,255,255,.1)}
+.meter .gauge .gv{filter:drop-shadow(0 0 6px currentColor);transition:stroke-dasharray var(--t-base) var(--ease)}
+.meter .gtx{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
+.meter .gtx b{font-size:2rem;color:var(--ivory)}.meter .gtx span{font-size:.7rem;color:var(--muted);margin-top:2px}.meter .gtx small{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.meter .lbl,.meter .track{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.meter .pm{justify-content:center}
+.ccard .bars{gap:.2rem;align-items:start}
+.ccard .statline{gap:6px}
+.ccard .statline>span{padding:.4rem .1rem .3rem;border:1px solid var(--line-2);border-radius:8px;background:linear-gradient(180deg,#2e2218,#1a130e);box-shadow:inset 0 1px 0 rgba(255,235,200,.08);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
+.ccard .statline b{font-size:1.25rem;letter-spacing:0}
+/* cabeçalho da ficha como herói */
+.sheet-hero{position:relative;isolation:isolate;overflow:hidden}
+.sheet-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("../assets/img/salao_v2.svg") 60% 40%/cover;opacity:.55}
+.sheet-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,10,8,.96),rgba(14,10,8,.7) 60%,rgba(14,10,8,.35))}
+.sheet-hero .portrait.big{width:120px;height:146px;border-radius:18px 18px 44px 44px}
+.sheet-hero h2{font-size:clamp(1.8rem,3vw,2.6rem);color:#fff3d6;text-shadow:0 2px 20px rgba(227,168,80,.5)}
+/* grimório em livro */
+.book{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:#15120f;box-shadow:0 26px 50px -28px #000;margin-top:.6rem}
+.sp-idx{padding:14px;background:linear-gradient(180deg,rgba(27,23,19,.97),rgba(18,16,13,.99));border-right:1px solid var(--line-2);display:grid;gap:4px;align-content:start}
+.sp-i{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;min-height:56px;padding:6px 10px;border-radius:10px;border:1px solid transparent;background:none;text-align:left;cursor:pointer;color:inherit}
+.sp-i:hover{background:rgba(255,255,255,.05)}
+.sp-i.sel{background:color-mix(in srgb,var(--arc) 16%,transparent);border-color:color-mix(in srgb,var(--arc) 50%,var(--line))}
+.sp-i .gl{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(0,0,0,.4);border:1px solid var(--line-2);color:var(--arc)}
+.sp-i b{font-size:1.1rem;color:var(--ivory)}.sp-i small{color:var(--muted)}
+.gems{display:flex;gap:4px;align-items:center}.gem{width:11px;height:15px;clip-path:polygon(50% 0,100% 35%,50% 100%,0 35%);background:var(--arc);box-shadow:0 0 8px var(--arc)}
+.sp-pg{position:relative;padding:30px 36px;background:radial-gradient(700px 360px at 80% 0%,color-mix(in srgb,var(--arc) 12%,transparent),transparent 70%),linear-gradient(180deg,#201b16,#17130f);overflow:hidden;min-height:340px}
+.sp-pg .wm{position:absolute;right:-20px;top:-20px;width:260px;height:260px;color:var(--arc);opacity:.08;stroke-width:1}
+.sp-pg h3{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;margin:.3rem 0 1rem;color:#fff3d6}
+.sp-pg .eyebrow{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--arc)}
+.dropcap::first-letter{float:left;font:600 3.4rem/.8 var(--f-title);padding:.2rem .3rem 0 0;color:var(--arc)}
+.sp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin:1.4rem 0;max-width:640px}
+.sp-stats b{display:block;font-size:1.3rem}.sp-stats .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:.45rem 0 .25rem}.sp-stats .bar i{display:block;height:100%;background:linear-gradient(90deg,#3f8f89,var(--arc))}
+body[data-route=grimorio] .btn.primary{min-height:48px}
+@media (max-width:980px){.book{grid-template-columns:1fr}.sp-idx{border-right:0;border-bottom:1px solid var(--line-2)}.sp-pg{padding:20px 16px}.sheet-hero .portrait.big{width:84px;height:102px}}
+.sp-notes{font:1.05rem/1.6 var(--f-nar);max-width:56ch;margin:0 0 1rem;color:var(--text);display:grid;gap:.3rem}
+.ccard .statline>span{font-size:.55rem;letter-spacing:.05em;overflow:hidden;white-space:nowrap}
+.ccard .statline b{font-size:1.02rem;white-space:nowrap}

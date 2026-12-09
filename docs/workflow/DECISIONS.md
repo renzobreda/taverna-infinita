@@ -53,3 +53,9 @@ Regras GURPS (críticos, alcance, condições) a validar; Lighthouse/Core Web Vi
 - Feedback: "não mudou nada esteticamente" após 05C (que só recompôs o combate). 05D: cenário ilustrado do próprio produto por trás de tudo, com matiz por tela; cabeçalho de página como faixa ilustrada; painéis com moldura de latão, cantos e couro; barras de madeira com veio; botões em relevo; medidores com brilho; vinheta.
 - Verificado: sem rolagem horizontal (18+13 rotas × 3 tamanhos); paridade de controles mantida (único "diverge" = campo de Ferramentas renomeado por acessibilidade).
 - Observação: a URL estável da v2 serve a branch main (baseline sem identidade). A identidade 2.0 está nos previews da branch claude/dev-v2. Promoção para main só com autorização.
+
+## 05E (promoção para main + recomposição de telas) — autorizada pelo responsável
+- Promoção: main fast-forward 1fdbe47→6911bb4 (identidade 05D); deploy de produção da v2 dpl_8Et4… READY. Online original e taverna-infinita normal intactos.
+- Recomposição sobre o produto completo: cartões de personagem com medidores em arco e placas de atributos (também no herói do combate e na Mesa); cabeçalho de ficha como herói; Grimório em livro (índice + página, mesmos dados e mesma ação Lançar); faixas ilustradas por tela.
+- Paridade: nenhum controle do original removido (único "diverge": campo de Ferramentas renomeado). Sem rolagem horizontal em 18+13 rotas × 3 tamanhos.
+- Pendente: arte pintada (kit), Arsenal e Forja/Salão/Diário/Biblioteca/Atlas apenas reestilizados, contraste medido, dispositivo físico.
