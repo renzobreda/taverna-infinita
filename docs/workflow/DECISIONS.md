@@ -48,3 +48,8 @@ Regras GURPS (críticos, alcance, condições) a validar; Lighthouse/Core Web Vi
 - Feedback: 05B parecia a versão anterior (repintura). Referência enviada: arte pintada (retratos, cenários, molduras, ícones, dados) + composição de combate com faixa de turnos, herói, ações, dados e mapa hex.
 - Decisão do responsável: "arte primeiro e recomposição". Kit de arte: design-system/kit-de-arte.html. Recomposição estrutural sobre o produto completo: combate com faixa de turnos (retratos, PV, turno atual, Próximo turno) e painel de herói à esquerda; demais telas na sequência.
 - Não copiar da referência: "Nv." (GURPS não tem níveis), regras como "-2 em testes e defesas" (validar), mapa hex (roadmap/MVP). Arte final depende de assets gerados pelo responsável; integração mantém upload de retrato e retrato gerado como reserva.
+
+## 05D (passada visual forte, sem arte nova)
+- Feedback: "não mudou nada esteticamente" após 05C (que só recompôs o combate). 05D: cenário ilustrado do próprio produto por trás de tudo, com matiz por tela; cabeçalho de página como faixa ilustrada; painéis com moldura de latão, cantos e couro; barras de madeira com veio; botões em relevo; medidores com brilho; vinheta.
+- Verificado: sem rolagem horizontal (18+13 rotas × 3 tamanhos); paridade de controles mantida (único "diverge" = campo de Ferramentas renomeado por acessibilidade).
+- Observação: a URL estável da v2 serve a branch main (baseline sem identidade). A identidade 2.0 está nos previews da branch claude/dev-v2. Promoção para main só com autorização.

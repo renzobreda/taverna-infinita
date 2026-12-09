@@ -268,3 +268,55 @@ input[type=checkbox],input[type=radio]{flex:none;min-width:24px;min-height:24px}
 @media (max-width:1500px){.mesa.mesa-hero{grid-template-columns:minmax(300px,360px) minmax(0,1fr)}}
 @media (max-width:980px){.mesa.mesa-hero{grid-template-columns:minmax(0,1fr)}.tribbon{padding:10px 12px;gap:10px}.tribbon .rnd b{font-size:1.9rem}.tribbon .rnext{min-height:var(--hit);padding:0 1rem}.rib{min-width:60px}}
 @media (min-width:2000px){.mesa.mesa-hero{grid-template-columns:420px minmax(0,1fr) 420px}}
+
+/* ===== 05D — passada visual forte (sem depender de arte nova): cenário, madeira, latão, luz ===== */
+:root{
+ --wood-grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.42' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .34  0 0 0 0 .18  0 0 0 .85 -.2'/></filter><rect width='320' height='320' filter='url(%23f)'/></svg>");
+ --leather:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='8'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .35  0 0 0 0 .2  0 0 0 .55 -.1'/></filter><rect width='200' height='200' filter='url(%23f)'/></svg>");
+ --corner-tl:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23e3a850' stroke-width='1.6' stroke-linecap='round'><path d='M2 20V6a4 4 0 0 1 4-4h14'/><circle cx='6' cy='6' r='1.6' fill='%23e3a850' stroke='none'/></svg>");
+ --corner-tr:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23e3a850' stroke-width='1.6' stroke-linecap='round'><path d='M20 20V6a4 4 0 0 0-4-4H2'/><circle cx='16' cy='6' r='1.6' fill='%23e3a850' stroke='none'/></svg>");
+ --corner-bl:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23e3a850' stroke-width='1.6' stroke-linecap='round'><path d='M2 2v14a4 4 0 0 0 4 4h14'/><circle cx='6' cy='16' r='1.6' fill='%23e3a850' stroke='none'/></svg>");
+ --corner-br:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23e3a850' stroke-width='1.6' stroke-linecap='round'><path d='M20 2v14a4 4 0 0 1-4 4H2'/><circle cx='16' cy='16' r='1.6' fill='%23e3a850' stroke='none'/></svg>");
+ --tint:none;
+}
+body[data-route=combate],body[data-route=mesa]{--tint:hue-rotate(-18deg) saturate(1.5) brightness(1.05)}
+body[data-route=grimorio]{--tint:hue-rotate(150deg) saturate(.9) brightness(.9)}
+body[data-route=forja]{--tint:saturate(1.2) brightness(1.1)}
+body[data-route=diario],body[data-route=biblioteca],body[data-route=cronicas]{--tint:sepia(.4) brightness(.95)}
+/* cenário vivo por trás de tudo (a mesma taverna ilustrada do produto, escurecida) */
+body::before{background:linear-gradient(180deg,rgba(10,7,5,.72),rgba(10,7,5,.93) 60%),radial-gradient(900px 600px at 12% -8%,color-mix(in srgb,var(--amb) 24%,transparent),transparent 70%),url("../assets/img/salao_v2.svg") center top/cover no-repeat;background-image:linear-gradient(180deg,rgba(10,7,5,.72),rgba(10,7,5,.93) 60%),radial-gradient(900px 600px at 12% -8%,color-mix(in srgb,var(--amb) 24%,transparent),transparent 70%),url("../assets/img/salao_v2.svg");filter:var(--tint)}
+/* barra lateral: madeira queimada com veio e luz de lanterna */
+.side{background:radial-gradient(260px 220px at 20% 100%,rgba(227,168,80,.16),transparent 70%),linear-gradient(180deg,rgba(20,14,10,.9),rgba(10,7,5,.96)),var(--wood-grain);background-blend-mode:normal,normal,soft-light;border-right:1px solid var(--line-2);box-shadow:inset -14px 0 30px rgba(0,0,0,.55),4px 0 24px rgba(0,0,0,.5)}
+.nav-sec{display:flex;align-items:center;gap:.5rem}.nav-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+/* cabeçalho de página vira faixa ilustrada */
+.page-h{position:relative;isolation:isolate;overflow:hidden;min-height:150px;padding:1.3rem 1.6rem;border:1px solid var(--line-2);border-radius:14px;align-items:flex-end;box-shadow:var(--sh-2)}
+.page-h::before{content:"";position:absolute;inset:0;z-index:-2;background:url("../assets/img/salao_v2.svg") 70% 40%/cover no-repeat;filter:var(--tint)}
+.page-h::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,7,5,.96) 0%,rgba(10,7,5,.82) 45%,rgba(10,7,5,.35) 100%),linear-gradient(0deg,rgba(10,7,5,.85),transparent 55%)}
+.page-h h1{background:linear-gradient(180deg,#fff3d6 10%,#e3a850 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 14px rgba(227,168,80,.35))}
+.page-h h1::first-letter{-webkit-text-fill-color:transparent}
+.page-h .ala-mark{opacity:.5;color:var(--gold)}
+/* painéis: moldura de latão com cantos e fundo de couro */
+.panel{border:1px solid transparent;background:var(--corner-tl) top 6px left 6px/18px no-repeat,var(--corner-tr) top 6px right 6px/18px no-repeat,var(--corner-bl) bottom 6px left 6px/18px no-repeat,var(--corner-br) bottom 6px right 6px/18px no-repeat,linear-gradient(180deg,rgba(44,32,23,.93),rgba(22,16,12,.97)) padding-box,var(--leather) padding-box,linear-gradient(135deg,rgba(227,168,80,.7),rgba(90,62,32,.5) 35%,rgba(227,168,80,.35) 70%,rgba(90,62,32,.6)) border-box;background-blend-mode:normal,normal,normal,normal,normal,soft-light,normal;box-shadow:0 20px 40px -24px #000,inset 0 1px 0 rgba(255,235,200,.12),inset 0 0 40px rgba(0,0,0,.35)}
+.panel::before,.panel::after{display:none}
+/* cartões de personagem e barras de combate com mais corpo */
+.ccard{border:1px solid transparent;background:linear-gradient(180deg,#34251b,#1a130e) padding-box,var(--leather) padding-box,linear-gradient(160deg,rgba(227,168,80,.7),rgba(90,62,32,.4) 40%,rgba(227,168,80,.3)) border-box;background-blend-mode:normal,soft-light,normal;box-shadow:0 18px 34px -20px #000,inset 0 1px 0 rgba(255,235,200,.1)}
+.mesa-bar{background:linear-gradient(180deg,rgba(60,38,26,.9),rgba(24,15,11,.96)),var(--wood-grain);background-blend-mode:normal,soft-light}
+.tribbon{background:linear-gradient(180deg,rgba(70,40,26,.92),rgba(22,13,9,.97)),var(--wood-grain);background-blend-mode:normal,soft-light;border:1px solid rgba(227,168,80,.45);box-shadow:0 24px 44px -24px #000,inset 0 1px 0 rgba(255,235,200,.15),inset 0 0 50px rgba(0,0,0,.4)}
+.portrait{border-color:#c49a52;box-shadow:0 0 0 2px #1a120c,0 0 0 3.5px rgba(227,168,80,.55),0 10px 20px -6px #000}
+.rib.act .portrait{box-shadow:0 0 0 2px #1a120c,0 0 0 4px var(--gold),0 0 34px color-mix(in srgb,var(--amber) 75%,transparent)}
+/* botões em relevo, medidores com brilho */
+.btn{background:linear-gradient(180deg,#44322a,#271b14);box-shadow:inset 0 1px 0 rgba(255,235,200,.16),inset 0 -2px 0 rgba(0,0,0,.35),0 3px 8px -2px #000;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.btn.primary{background:linear-gradient(180deg,#f8c875,#c98a30);text-shadow:0 1px 0 rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(120,70,10,.5),0 6px 18px -6px var(--amber)}
+.meter .track{height:11px;box-shadow:inset 0 2px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,235,200,.08)}
+.meter .fill{box-shadow:0 0 12px rgba(156,203,126,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.meter.fp .fill{box-shadow:0 0 12px rgba(242,195,122,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.topbar{background:linear-gradient(180deg,rgba(26,18,13,.94),rgba(14,10,8,.88)),var(--wood-grain);background-blend-mode:normal,soft-light;border-bottom:1px solid var(--line-2)}
+.jan-tip{background:linear-gradient(180deg,#ecdcbc,#d6bf92);box-shadow:0 14px 30px -14px #000,inset 0 0 30px rgba(138,106,58,.35)}
+/* vinheta geral para profundidade */
+#app::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
+@media (max-width:980px){.page-h{min-height:110px;padding:1rem}.panel{background-size:14px,14px,14px,14px,auto,auto,auto}}
+@media (prefers-reduced-motion:reduce){body::before,.page-h::before{animation:none}}
+.page-h h1{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff3d6;filter:none;text-shadow:0 2px 22px rgba(227,168,80,.55),0 2px 0 rgba(0,0,0,.6)}
+.page-h h1::first-letter{-webkit-text-fill-color:initial;color:var(--amber)}
+body::before{background-image:linear-gradient(180deg,rgba(10,7,5,.55),rgba(10,7,5,.88) 65%),radial-gradient(900px 600px at 12% -8%,color-mix(in srgb,var(--amb) 24%,transparent),transparent 70%),url("../assets/img/salao_v2.svg")}
+.page-h .ala-mark{opacity:.14}
