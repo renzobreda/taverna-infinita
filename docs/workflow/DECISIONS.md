@@ -12,8 +12,10 @@ Estado em 09/12/2026. Só decisões e pendências; evidências nos relatórios F
 - Stack nativa: CSS, Web Animations, View Transitions com detecção, dialog, Pointer Events, Canvas, WebAudio opcional. Sem React; novas dependências exigem justificativa e aprovação.
 - Mapa tático hex: MVP no roadmap (tokens, deslocamento, zoom/pan, alcance, áreas), não implementar agora; validar regras GURPS antes.
 
-## Fase 03 (aguardando aprovação)
-- Hipótese: síntese A (atmosfera) + C (clareza) com B (papel e tinta) só em grimório/diário/crônicas. Estudo visual, não aprovado.
+## Fase 03 (direção visual aprovada pelo responsável: prancha 3)
+- Síntese A (atmosfera) + C (clareza) com B (papel e tinta) só em grimório/diário/crônicas. Direção aprovada; resultado final ainda depende de protótipos (Fase 04).
+- Em aberto: Mestre e Jogador diferirem também por cor de acento (padrão proposto: mesmo âmbar, diferença por tarefa e navegação).
+- Fase 04 ainda NÃO iniciada; aguarda autorização explícita.
 
 ## Pendências (não concluídas)
 Regras GURPS (críticos, alcance, condições) a validar; Lighthouse/Core Web Vitals; contraste medido em telas reais; leitor de tela; dispositivo físico; sincronização e backend isolado; correção dos itens 1–6 da AUDIT.md nas fases 05–09; fonte hospedada x local; Skills do Hub não acessíveis nesta sessão.
