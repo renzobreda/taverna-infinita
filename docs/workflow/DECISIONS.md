@@ -19,3 +19,8 @@ Estado em 09/12/2026. Só decisões e pendências; evidências nos relatórios F
 
 ## Pendências (não concluídas)
 Regras GURPS (críticos, alcance, condições) a validar; Lighthouse/Core Web Vitals; contraste medido em telas reais; leitor de tela; dispositivo físico; sincronização e backend isolado; correção dos itens 1–6 da AUDIT.md nas fases 05–09; fonte hospedada x local; Skills do Hub não acessíveis nesta sessão.
+
+## Fase 04 (protótipo entregue, aguardando aprovação)
+- Protótipo isolado em prototypes/fase04 (HTML/CSS/JS vanilla, sem dependências, sem backend, dados fictícios, estado em localStorage). Não toca o produto nem a produção.
+- Telas: entrada, campanhas (criar/excluir), mesa do mestre (grupo, cena, propostas), combate (turnos, dano/cura, condições, PV de adversário oculto ao jogador), ficha, grimório (lançar debita PF), inventário (mover por menu, carga), rolagem 3d6.
+- Pendente/não verificado: regras GURPS (críticos, encumbrance, condições) marcadas "a validar"; arrastar-e-soltar não implementado (alternativa por menu primeiro); teste em dispositivo físico, leitor de tela, Lighthouse; Diário/Biblioteca/Atlas/Mundo fora do protótipo; verificação no visualizador real do artifact.
