@@ -31,10 +31,18 @@
       h('button.brand-s', { onclick: () => go('entrada'), title: 'Voltar à entrada' }, h('img', { src: 'assets/icons/emblema.svg', alt: '' }), h('span', h('b', 'TAVERNA'), h('i', 'INFINITA · GURPS 4e'))),
       nav.map(([sec, items]) => [h('div.nav-sec', sec), h('div.nav', items.map(([k, label, ic]) => h('a', { href: '#/' + k, 'aria-current': r.name === k ? 'page' : null, onclick: () => $('#side').classList.remove('open') }, icon(ic), label)))]));
     mainEl = h('main.content#content', { tabindex: '-1' });
-    const shell = h('div.shell', side, h('div.main', topbar(), mainEl));
+    const ALL = NAV_GM.concat(NAV_PL).flatMap(([, items]) => items), meta = Object.fromEntries(ALL.map(([k, l, ic]) => [k, [l, ic]]));
+    const tabKeys = isGM() ? ['mesa', 'combate', 'aventureiros', 'grimorio'] : ['aventureiros', 'acoes', 'forja', 'grimorio'];
+    const navItems = (isGM() ? NAV_GM : NAV_PL).flatMap(([, items]) => items), lab = Object.fromEntries(navItems.map(([k, l, ic]) => [k, [l, ic]]));
+    const mtabs = h('nav.mtabs', { 'aria-label': 'Atalhos' }, tabKeys.filter(k => lab[k]).map(k => h('a', { href: '#/' + k, 'aria-current': r.name === k ? 'page' : null, onclick: () => $('#side').classList.remove('open') }, icon(lab[k][1]), h('span', lab[k][0].replace('Mesa do Mestre', 'Mesa').replace('Mesa de Combate', 'Combate').replace('Minha Ficha', 'Ficha')))), h('button', { 'aria-label': 'Mais seções', 'aria-expanded': String($('#side') ? $('#side').classList.contains('open') : false), onclick: (e) => { const o = $('#side').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(o)); } }, icon('menu'), h('span', 'Mais')));
+    const skip = h('button.skip', { type: 'button', onclick: () => mainEl.focus() }, 'Pular para o conteúdo');
+    const collapsed = (() => { try { return localStorage.getItem('ti_side') === '1'; } catch (e) { return false; } })();
+    document.body.classList.toggle('side-collapsed', collapsed);
+    side.appendChild(h('button.btn.sm.ghost.side-toggle', { type: 'button', 'aria-label': 'Recolher ou expandir o menu lateral', title: 'Recolher/expandir menu', onclick: () => { const on = document.body.classList.toggle('side-collapsed'); try { localStorage.setItem('ti_side', on ? '1' : '0'); } catch (e) {} } }, icon('menu')));
+    const shell = h('div.shell', skip, side, h('div.main', topbar(), mainEl), mtabs);
     clear(app); app.appendChild(shell);
     const ALAICON = Object.fromEntries(NAV_GM.concat(NAV_PL).flatMap(([, items]) => items.map(([k, , ic]) => [k, ic])));
-    setTimeout(() => { const ph = mainEl.querySelector('.page-h'); if (ph && ALAICON[r.name] && !ph.querySelector('.ala-mark')) ph.appendChild(icon(ALAICON[r.name], 'ala-mark')); }, 0);
+    setTimeout(() => { if (!mainEl.querySelector('h1')) mainEl.insertBefore(h('h1.sr', def.title || r.name), mainEl.firstChild); const ph = mainEl.querySelector('.page-h'); if (ph && ALAICON[r.name] && !ph.querySelector('.ala-mark')) ph.appendChild(icon(ALAICON[r.name], 'ala-mark')); }, 0);
     try { const tip = TI.views.help && TI.views.help(r.name); if (tip) mainEl.appendChild(tip); const out = def.render(r.args); if (out) mainEl.appendChild(out); }
     catch (e) { console.error(e); mainEl.appendChild(h('div.panel', h('h2', 'Erro ao abrir esta ala'), h('p', String(e && e.message || e)), h('p.muted', 'Seus dados não foram alterados. Registre o erro no relatório de problemas.'))); }
     document.title = (def.title || 'Taverna') + ' — Taverna Infinita';

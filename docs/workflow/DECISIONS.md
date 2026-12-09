@@ -37,3 +37,9 @@ Regras GURPS (críticos, alcance, condições) a validar; Lighthouse/Core Web Vi
 - "Mãos livres" não existe no original; era elemento visual do protótipo sem função. Recurso novo = Fase 08, com regras GURPS validadas.
 - Ícones autorais do protótipo NÃO integrados (revisão e cobertura pendentes). Retratos gerados são provisórios; upload do usuário preservado.
 - Deploy: preview no projeto taverna-infinita-online-v2 (não é produção; main inalterada). Pendente: Supabase isolado, Lighthouse, contraste medido em telas reais, leitor de tela, dispositivo físico, fonte local x Google Fonts.
+
+## Fase 06 (responsividade e ergonomia; aguardando homologação)
+- Medido em 12 telas (320–2560 + 2 horizontais) × 2 papéis × todas as rotas, em emulação (não dispositivo físico). Antes → depois: alvos < 24 px de ~24 para 0–6 (0 em 768/1920 etc.); Esc passou a fechar diálogos; 3 campos sem nome e 1 rota sem h1 corrigidos; barra superior de 98–108 px para 55–61 px em 1024/1280.
+- Implementado: atalhos inferiores no celular/tablet, diálogos em folha inferior com foco preso, menu lateral recolhível (persistente), "Pular para o conteúdo", áreas seguras, 16 px em campos de toque, ajustes horizontais.
+- Paridade: nenhum controle do original removido; 2 controles novos globais + atalhos inferiores no celular. Relatório: design-system/responsividade.html.
+- Não implementado: painéis redimensionáveis por arraste; gestos. Pendente: dispositivo físico, teclado virtual real, leitor de tela, zoom 200%, Lighthouse, contraste medido em telas reais; ~320 alvos < 44 px (≥ 24 px) no toque.

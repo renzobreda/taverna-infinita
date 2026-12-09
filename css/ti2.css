@@ -172,3 +172,74 @@ body[data-route=combate] .btn.primary,body[data-route=mesa] .btn.primary{backgro
 .ccard .top{flex-wrap:wrap}.ccard .top .grow{min-width:150px}.ccard .top select{width:auto;flex:none;margin-left:auto}
 .jan-tip{border-radius:var(--r-lg);font-family:var(--f-nar);box-shadow:0 14px 30px -14px #000}
 @media (max-width:980px){.jan-tip{padding:.4rem .6rem;gap:.5rem;font-size:.9rem}.jan-tip img{width:34px;height:44px}.jan-tip p{line-height:1.35}}
+
+/* ===== FASE 06 — responsividade e ergonomia ===== */
+/* acessibilidade de navegação */
+.skip{position:absolute;left:8px;top:-64px;z-index:200;padding:.6em 1em;border-radius:var(--r);background:var(--amber);color:var(--on-accent);font-weight:700;border:0;transition:top var(--t)}
+.skip:focus{top:8px}
+.mtabs{display:none}
+/* alvos mínimos (WCAG 2.5.8: 24 px) em qualquer ponteiro */
+input[type=checkbox],input[type=radio]{width:24px;height:24px}
+.row>a:not(.btn),.row.between a:not(.btn),.page-actions a:not(.btn){display:inline-flex;align-items:center;min-height:28px}
+.ccard .nm,.nm{min-height:28px;display:inline-flex;align-items:center}
+/* menu lateral recolhível (desktop) */
+.side-toggle{margin-top:.4rem;align-self:flex-start}
+@media (min-width:981px){
+ body.side-collapsed{--side:76px}
+ body.side-collapsed .side{padding-left:.4rem;padding-right:.4rem;align-items:center}
+ body.side-collapsed .side .brand-s span,body.side-collapsed .nav-sec{display:none}
+ body.side-collapsed .nav a{font-size:0;justify-content:center;padding:0;width:48px}
+ body.side-collapsed .nav a .ic{width:22px;height:22px;font-size:initial}
+ body.side-collapsed .side-toggle{align-self:center}
+}
+@media (max-width:980px){.side-toggle{display:none}}
+/* barra superior em uma linha até 1400 px */
+@media (max-width:1400px){
+ .topbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:.5rem}.topbar::-webkit-scrollbar{display:none}
+ .topbar>*{flex:none}.topbar .grow{flex:1 0 0;min-width:0}.topbar #gsearch{width:clamp(130px,14vw,220px)}.topbar .sep{display:none}
+}
+/* safe areas */
+.topbar{padding-top:max(.45rem,env(safe-area-inset-top,0px));padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem,env(safe-area-inset-right,0px))}
+.content{padding-left:max(1.6rem,env(safe-area-inset-left,0px));padding-right:max(1.6rem,env(safe-area-inset-right,0px))}
+.side{height:100dvh;padding-bottom:calc(1.4rem + env(safe-area-inset-bottom,0px))}
+html{scroll-padding-block:96px}
+/* celular e tablet: atalhos inferiores */
+@media (max-width:980px){
+ .mtabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:linear-gradient(180deg,#1a130e,#0e0a08);border-top:1px solid var(--line-2);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+ .mtabs a,.mtabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:4px 2px;font-size:.7rem;color:var(--muted);text-decoration:none;background:none;border:0;cursor:pointer}
+ .mtabs .ic{width:22px;height:22px}
+ .mtabs a[aria-current=page]{color:var(--gold)}
+ .mtabs a[aria-current=page]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--amb);box-shadow:0 0 12px var(--amb)}
+ .content{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+ .side{z-index:40;padding-top:max(.8rem,env(safe-area-inset-top,0px))}
+ #toasts,.toasts{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+}
+/* ponteiro grosso: campos sem zoom do iOS e alvos de 44 px */
+@media (pointer:coarse){
+ input,select,textarea{font-size:16px}
+ input[type=checkbox],input[type=radio]{width:28px;height:28px}
+ .ccard .nm,.nm,.row>a:not(.btn),.row.between a:not(.btn),.page-actions a:not(.btn){min-height:var(--hit)}
+ .modepill button{min-height:var(--hit)}
+ .chip{min-height:36px;display:inline-flex;align-items:center}
+ .nav a{min-height:var(--hit)}
+ .order li{min-height:52px}
+}
+/* diálogos: folha inferior no celular */
+@media (max-width:700px){
+ .overlay{align-items:flex-end!important;padding:0!important}
+ .modal,.modal.wide{width:100%;max-width:100%;max-height:92dvh;border-radius:18px 18px 0 0;animation:ti-up var(--t-base) var(--ease)}
+ .modal-b{padding-bottom:1rem}.modal-f{padding-bottom:calc(.7rem + env(safe-area-inset-bottom,0px));flex-wrap:wrap}.modal-f .btn{flex:1 1 auto}
+}
+/* celular na horizontal */
+@media (max-height:500px) and (orientation:landscape){
+ .topbar{min-height:44px;padding-top:max(.2rem,env(safe-area-inset-top,0px))}.page-h h1{font-size:1.4rem}.page-h{margin-bottom:.6rem}.jan-tip{display:none}
+ .mtabs a,.mtabs button{min-height:44px;flex-direction:row;gap:6px;font-size:.72rem}.content{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+}
+@media (min-width:1900px){.content{padding-left:2.2rem;padding-right:2.2rem}}
+input[type=checkbox],input[type=radio]{flex:none;min-width:24px;min-height:24px}
+.skip{min-height:var(--hit)}
+@media (pointer:coarse){
+ .btn.sm,button.chip,a.chip,.pm input,.t input,.t select,input[type=number],select{min-height:var(--hit)}
+ input[type=checkbox],input[type=radio]{min-width:28px;min-height:28px}
+ .pm button{min-width:var(--hit)}
+}

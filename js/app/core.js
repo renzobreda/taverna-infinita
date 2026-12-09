@@ -55,6 +55,13 @@
       h('div.modal-b', body),
       actions && actions.length ? h('footer.modal-f', actions) : null);
     const ov = h('div.overlay#overlay', { onclick: (e) => { if (e.target.id === 'overlay') closeModal(); } }, box);
+    ov.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); const cancel = [...box.querySelectorAll('.modal-f .btn')].find(b => /^(Cancelar|Fechar)/.test(b.textContent.trim())) || box.querySelector('.modal-h .btn-icon'); if (cancel) cancel.click(); else closeModal(); return; }
+      if (e.key !== 'Tab') return;
+      const fs = [...box.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent !== null);
+      if (!fs.length) return; const first = fs[0], last = fs[fs.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     document.body.appendChild(ov);
     const f = box.querySelector('input,select,textarea,button:not(.btn-icon)'); if (f) f.focus();
     return box;
