@@ -59,3 +59,7 @@ Regras GURPS (críticos, alcance, condições) a validar; Lighthouse/Core Web Vi
 - Recomposição sobre o produto completo: cartões de personagem com medidores em arco e placas de atributos (também no herói do combate e na Mesa); cabeçalho de ficha como herói; Grimório em livro (índice + página, mesmos dados e mesma ação Lançar); faixas ilustradas por tela.
 - Paridade: nenhum controle do original removido (único "diverge": campo de Ferramentas renomeado). Sem rolagem horizontal em 18+13 rotas × 3 tamanhos.
 - Pendente: arte pintada (kit), Arsenal e Forja/Salão/Diário/Biblioteca/Atlas apenas reestilizados, contraste medido, dispositivo físico.
+
+## 05F (Salão e Arsenal e Forja recompostos; main atualizada com autorização)
+- Salão: coluna principal (grupo com medidores em arco + contratos) e coluna lateral (sessões, tempo ficcional, alertas). Arsenal e Forja: carteiras com cofre da tesouraria e bolsas com retrato; resumo de entradas e saídas no histórico; inventários por personagem com medidor de carga, ícone por categoria e peso; lojas e forja só com o visual novo.
+- Verificado: sem rolagem horizontal (18+13 rotas × 3 tamanhos); paridade de controles por rota/aba de ficha mantida (único "diverge": campo de Ferramentas renomeado); abas Inventários, Lojas e Forja abrem sem erro. Limite: a paridade automática lista controles da aba padrão de cada rota; as abas internas da Forja (Lojas, Refino) mantêm o código original e foram só abertas, não comparadas controle a controle.

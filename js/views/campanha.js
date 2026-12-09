@@ -40,7 +40,10 @@
     return h('div.stack',
       pageHead('Salão — ' + c.name, (c.setting || 'Campanha GURPS 4e') + (c.demo ? ' · DEMONSTRAÇÃO (dados fictícios)' : ''),
         gm ? [h('button.btn', { onclick: () => campaignSettings(c) }, icon('gear'), 'Configurar campanha'), h('button.btn.primary', { onclick: () => go('mesa') }, icon('table'), 'Abrir Mesa do Mestre')] : [h('button.btn.primary', { onclick: () => go('aventureiros') }, icon('person'), 'Minha ficha')]),
-      h('div.grid3',
+      h('div.salao', h('div.salao-main', h('div.panel', h('div.row.between', h('h3', 'O grupo'), h('a', { href: '#/aventureiros' }, 'Todos os aventureiros')),
+        party.length ? h('div.cards', party.map(a => { const d = ch.derived(a); return h('div.ccard', h('div.top', TI.views.portraitEl(a.portrait, null, a.name, a.category), h('div', h('a.nm', { href: '#/aventureiros/' + a.id }, a.name), h('div.meta', [a.race, a.profession, a.player].filter(Boolean).join(' · ')))),
+          h('div.bars', meterSmall('PV', d.hpCur, d.HP), meterSmall('PF', d.fpCur, d.FP, 'fp'))); })) : TI.ui.emptyState('Nenhum aventureiro', 'Crie o primeiro personagem do grupo.', h('button.btn.primary', { onclick: () => go('aventureiros') }, 'Criar personagem'))),
+        h('div.panel', h('h3', 'Contratos abertos'), quests.length ? h('ul.log', quests.map(q => h('li', h('a', { href: '#/contratos' }, q.title), ' ', badge(q.status)))) : h('p.muted', 'Nenhum contrato aberto.'))), h('div.salao-side', h('div.stack',
         h('div.panel', h('h4', 'Sessões'), sessions.length ? h('ul.log', sessions.slice(0, 4).map(s => h('li', h('a', { href: '#/diario/' + s.id }, s.title), ' ', badge(s.status, s.status === 'em andamento' ? 'ok' : ''), s.worldDate ? h('small', ' · ' + s.worldDate) : null))) : h('p.muted', 'Nenhuma sessão registrada.'), gm ? h('button.btn.sm', { onclick: () => go('diario') }, 'Preparar sessão') : null),
         h('div.panel', h('h4', 'Tempo ficcional'), h('p.big', c.worldDate || 'Data do mundo não definida'), h('small', 'Relógio de combate: ' + ((c.clock && c.clock.seconds) || 0) + ' s'), gm ? h('div', h('button.btn.sm', { onclick: async () => { const v = await TI.ui.promptDlg('Data do mundo', 'Data/horário ficcional (texto livre, não usa o relógio do computador)', c.worldDate); if (v != null) await db.tx('Data ficcional', t => { const x = t.get(c.id); x.worldDate = v; t.put(x); }, { campaignId: c.id }); TI.views.render(); } }, 'Alterar data')) : null),
         h('div.panel', h('h4', 'Alertas'),
@@ -48,16 +51,13 @@
           gm && pendingCanon.length ? h('p.alert.pend', `${pendingCanon.length} entrada(s) aguardando canonização — `, h('a', { href: '#/cronicas' }, 'revisar')) : null,
           gm && decisions.length ? h('p.alert.pend', `${decisions.length} regra(s) pendente(s) de decisão do mestre — `, h('a', { href: '#/biblioteca/decisoes' }, 'decidir')) : null,
           db.saveState === 'erro' ? h('p.alert.err', 'Falha de gravação: ' + db.lastError) : null,
-          !enc && !(gm && (pendingCanon.length || decisions.length)) ? h('p.muted', 'Nada pendente.') : null)),
-      h('div.panel', h('div.row.between', h('h3', 'O grupo'), h('a', { href: '#/aventureiros' }, 'Todos os aventureiros')),
-        party.length ? h('div.cards', party.map(a => { const d = ch.derived(a); return h('div.ccard', h('div.top', TI.views.portraitEl(a.portrait, null, a.name, a.category), h('div', h('a.nm', { href: '#/aventureiros/' + a.id }, a.name), h('div.meta', [a.race, a.profession, a.player].filter(Boolean).join(' · ')))),
-          h('div.bars', meterSmall('PV', d.hpCur, d.HP), meterSmall('PF', d.fpCur, d.FP, 'fp'))); })) : TI.ui.emptyState('Nenhum aventureiro', 'Crie o primeiro personagem do grupo.', h('button.btn.primary', { onclick: () => go('aventureiros') }, 'Criar personagem'))),
-      h('div.panel', h('h3', 'Contratos abertos'), quests.length ? h('ul.log', quests.map(q => h('li', h('a', { href: '#/contratos' }, q.title), ' ', badge(q.status)))) : h('p.muted', 'Nenhum contrato aberto.')));
+          !enc && !(gm && (pendingCanon.length || decisions.length)) ? h('p.muted', 'Nada pendente.') : null)))));
   } });
 
   function meterSmall(label, cur, max, cls) {
-    const pct = Math.max(0, Math.min(100, (cur / max) * 100));
-    return h('div.meter' + (cls ? '.' + cls : '') + (cur < 0 ? '.neg' : ''), h('div.lbl', h('span', label), h('b', `${cur}/${max}`)), h('div.track', h('div.fill', { style: { width: (cur < 0 ? 100 : pct) + '%' } })));
+    const pct = Math.max(0, Math.min(100, (cur / max) * 100)), R = 46, CIRC = 2 * Math.PI * R, arc = CIRC * .75, col = cur < 0 || cur / max < 1 / 3 ? 'var(--err)' : cls === 'fp' ? 'var(--amber)' : 'var(--ok)';
+    const g = h('div.gauge', { 'aria-hidden': 'true' }); g.innerHTML = `<svg viewBox="0 0 120 120"><circle class="gt" cx="60" cy="60" r="${R}" stroke-dasharray="${arc} ${CIRC}" transform="rotate(135 60 60)"/><circle class="gv" cx="60" cy="60" r="${R}" style="stroke:${col}" stroke-dasharray="${arc * (cur < 0 ? 0 : pct / 100)} ${CIRC}" transform="rotate(135 60 60)"/></svg><div class="gtx"><b class="fr">${cur}</b><span>/ ${max}</span><small>${label}</small></div>`;
+    return h('div.meter' + (cls ? '.' + cls : '') + (cur < 0 ? '.neg' : ''), g, h('div.lbl', h('span', label), h('b', `${cur}/${max}`)), h('div.track', h('div.fill', { style: { width: (cur < 0 ? 100 : pct) + '%' } })));
   }
 
   function campaignSettings(c) {

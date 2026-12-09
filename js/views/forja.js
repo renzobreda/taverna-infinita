@@ -23,9 +23,14 @@
     const party = TI.views.actors('aventureiro').filter(a => !a.archived);
     const ledger = db.all('ledger', c.id).filter(l => gm || l.visibility !== 'mestre').sort((a, b) => a.at < b.at ? 1 : -1);
     const treasury = ledger.filter(l => l.treasury).reduce((s, l) => s + l.amount, 0);
-    return h('div.stack', h('div.cards', party.map(a => h('div.panel', h('h4', a.name), h('p.big', money(a.money)), h('small', `Custo de vida: ${c.profile === 'fenda' ? F.PROFILE.costOfLivingNote + ' (inicial)' : 'definir na campanha'}`), h('div.row', h('button.btn.sm', { onclick: () => ledgerDialog({ actorId: a.id }) }, 'Lançar'), h('button.btn.sm', { onclick: () => transferDialog(a) }, 'Transferir')))),
-      h('div.panel', h('h4', 'Tesouraria do grupo'), h('p.big', money(treasury)), h('button.btn.sm', { onclick: () => ledgerDialog({ treasury: true }) }, 'Lançar'), h('button.btn.sm', { onclick: () => splitLoot(party) }, 'Dividir espólio'))),
-      h('div.panel', h('h4', 'Histórico financeiro'), ledger.length ? h('table.t', h('tr', ['Quando', 'Conta', 'Tipo', 'Valor', 'Nota', ''].map(x => h('th', x))), ledger.slice(0, 200).map(l => h('tr', h('td', TI.ui.fmtDate(l.at)), h('td', l.treasury ? 'Tesouraria' : (db.get(l.actorId) || {}).name || '—'), h('td', l.kind), h('td.n', { style: { color: l.amount < 0 ? 'var(--err)' : 'var(--ok)' } }, money(l.amount)), h('td', l.note || ''), h('td', gm ? h('button.btn.sm.danger', { onclick: () => TI.ui.deleteRecord({ ...l, name: 'este lançamento' }, { warn: 'Apagar o lançamento não devolve nem retira dinheiro do saldo.' }) }, 'Apagar') : null)))) : h('p.muted', 'Sem lançamentos.')));
+    const inc = ledger.filter(l => l.amount > 0).reduce((s, l) => s + l.amount, 0), out = ledger.filter(l => l.amount < 0).reduce((s, l) => s + l.amount, 0);
+    const vault = h('div.panel.vault', h('div.vault-ic', icon('chest')), h('div', h('h4', 'Tesouraria do grupo'), h('p.big.gold', money(treasury)),
+      h('div.row', h('button.btn.sm', { onclick: () => ledgerDialog({ treasury: true }) }, 'Lançar'), h('button.btn.sm', { onclick: () => splitLoot(party) }, 'Dividir espólio'))));
+    const purses = party.map(a => h('div.panel.purse', h('div.top', TI.views.portraitEl(a.portrait, null, a.name, a.category), h('div', h('h4', a.name), h('small', `Custo de vida: ${c.profile === 'fenda' ? F.PROFILE.costOfLivingNote + ' (inicial)' : 'definir na campanha'}`))),
+      h('p.big.gold', money(a.money)), h('div.row', h('button.btn.sm', { onclick: () => ledgerDialog({ actorId: a.id }) }, 'Lançar'), h('button.btn.sm', { onclick: () => transferDialog(a) }, 'Transferir'))));
+    const totals = ledger.length ? h('div.row.totals', h('span.chip.in', icon('plus'), ' Entradas ', money(inc)), h('span.chip.out', ' Saídas ', money(out))) : null;
+    return h('div.stack', h('div.vault-grid', vault, purses),
+      h('div.panel', h('h4', 'Histórico financeiro'), totals, ledger.length ? h('table.t', h('tr', ['Quando', 'Conta', 'Tipo', 'Valor', 'Nota', ''].map(x => h('th', x))), ledger.slice(0, 200).map(l => h('tr', h('td', TI.ui.fmtDate(l.at)), h('td', l.treasury ? 'Tesouraria' : (db.get(l.actorId) || {}).name || '—'), h('td', l.kind), h('td.n', { style: { color: l.amount < 0 ? 'var(--err)' : 'var(--ok)' } }, money(l.amount)), h('td', l.note || ''), h('td', gm ? h('button.btn.sm.danger', { onclick: () => TI.ui.deleteRecord({ ...l, name: 'este lançamento' }, { warn: 'Apagar o lançamento não devolve nem retira dinheiro do saldo.' }) }, 'Apagar') : null)))) : h('p.muted', 'Sem lançamentos.')));
   }
   /** Lançamento validado: nunca deixa a operação pela metade (saldo e histórico na mesma transação). */
   function ledgerDialog(target) {
@@ -59,11 +64,13 @@
 
   function inventories(c) {
     const people = TI.views.actors().filter(a => (a.items || []).length || (a.weapons || []).length || (a.armor || []).length);
-    return h('div.stack', people.map(a => { const d = CH.derived(a); return h('div.panel', h('div.row.between', h('h3', a.name), h('small', `Carga: ${d.weight} kg / BC ${d.BL} kg — ${d.enc.name}`)),
-      h('table.t', h('tr', ['Item', 'Qtd', 'kg', 'Onde', 'Qualidade/refino'].map(x => h('th', x))),
-        (a.weapons || []).map(w => h('tr', h('td', 'Arma: ' + w.name), h('td', '1'), h('td.n', w.weight || 0), h('td', 'arma'), h('td', `${w.quality || '—'}${w.refineLevel ? ' +' + w.refineLevel : ''}${w.destroyed ? ' (destruída)' : w.needsRepair ? ' (precisa reparo)' : ''}`))),
-        (a.armor || []).map(w => h('tr', h('td', 'Armadura: ' + w.name), h('td', '1'), h('td.n', w.weight || 0), h('td', w.equipped ? 'vestida' : 'guardada'), h('td', `${w.quality || '—'}${w.refineLevel ? ' +' + w.refineLevel : ''}`))),
-        (a.items || []).map(i => h('tr', h('td', i.name), h('td.n', i.qty), h('td.n', i.weight), h('td', i.location), h('td', i.consumable ? 'consumível' : ''))))); }));
+    const gaugeEl = (v, m, label) => { const R = 46, CIRC = 2 * Math.PI * R, arc = CIRC * .75, p = m ? Math.max(0, Math.min(1, v / m)) : 0, g = h('div.gauge', { 'aria-hidden': 'true' }); g.innerHTML = `<svg viewBox="0 0 120 120"><circle class="gt" cx="60" cy="60" r="${R}" stroke-dasharray="${arc} ${CIRC}" transform="rotate(135 60 60)"/><circle class="gv" cx="60" cy="60" r="${R}" style="stroke:${p > 1 ? 'var(--err)' : 'var(--brass)'}" stroke-dasharray="${arc * p} ${CIRC}" transform="rotate(135 60 60)"/></svg><div class="gtx"><b class="fr">${v}</b><span>/ ${m}</span><small>${label}</small></div>`; return g; };
+    const row = (ic, name, meta, kg) => h('div.invrow', h('span.ico', icon(ic)), h('div', h('b', name), h('small', meta)), h('span.num.kg', kg + ' kg'));
+    return h('div.stack', people.map(a => { const d = CH.derived(a);
+      const rows = (a.weapons || []).map(w => row('sword', 'Arma: ' + w.name, `1 · arma · ${w.quality || '—'}${w.refineLevel ? ' +' + w.refineLevel : ''}${w.destroyed ? ' (destruída)' : w.needsRepair ? ' (precisa reparo)' : ''}`, w.weight || 0))
+        .concat((a.armor || []).map(w => row('shield', 'Armadura: ' + w.name, `1 · ${w.equipped ? 'vestida' : 'guardada'} · ${w.quality || '—'}${w.refineLevel ? ' +' + w.refineLevel : ''}`, w.weight || 0)))
+        .concat((a.items || []).map(i => row(i.consumable ? 'flask' : 'chest', i.name, `${i.qty} · ${i.location || '—'}${i.consumable ? ' · consumível' : ''}`, i.weight)));
+      return h('div.panel.invpanel', h('div.invhead', TI.views.portraitEl(a.portrait, null, a.name, a.category), h('div.grow', h('h3', a.name), h('small', `Carga: ${d.weight} kg / BC ${d.BL} kg — ${d.enc.name}`)), gaugeEl(d.weight, d.BL, 'kg')), h('div.invlist', rows)); }));
   }
 
   /* ---------- Lojas ---------- */
